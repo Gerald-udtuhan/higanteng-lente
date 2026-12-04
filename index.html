@@ -79,7 +79,24 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .links a{position:relative;color:var(--silver);transition:color .3s}
 .links a:hover{color:var(--white)}
 .links a::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--white);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.links a:hover::after,.links a.on::after{transform:scaleX(1);transform-origin:left}
+.links a.on{color:var(--white)}
+.mobile-menu a.on{color:var(--mute)}
+/* pages */
+[data-page][hidden]{display:none!important}
+body:not([data-route]) [data-page]:not([data-page~="home"]){display:none}
+[data-page]:not([hidden]){animation:pageIn .6s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}}
+.page-first{padding-top:clamp(130px,15vw,190px)!important;border-top:0!important}
+/* featured (home) */
+.featured{padding-bottom:clamp(60px,8vw,100px)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat-grid a{position:relative;overflow:hidden;aspect-ratio:4/5;display:block}
+.feat-grid a:first-child{grid-row:span 2;aspect-ratio:auto}
+.feat-grid img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:transform 1.1s var(--ease),filter .6s}
+.feat-grid a:hover img{transform:scale(1.05);filter:none}
+.feat-grid span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+@media (max-width:640px){.feat-grid{grid-template-columns:1fr 1fr;gap:10px}.feat-grid a:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
 .nav-cta{padding:11px 22px;font-size:.7rem}
 .burger{display:none;width:30px;height:18px;position:relative}
 .burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--white);transition:.4s var(--ease)}
@@ -443,7 +460,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   <div class="wrap">
     <a href="#home" class="logo"><img class="mark" src="icons/lens.svg" alt="" width="38" height="38">HIGANTENG LENTE</a>
     <div class="links">
-      <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a>
+      <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#faq">FAQ</a>
     </div>
     <div style="display:flex;align-items:center">
       <button class="lang-btn" id="langBtn" title="Language / Wika"><b>EN</b> | FIL</button>
@@ -454,13 +471,13 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </nav>
 <div class="mobile-menu" id="mmenu">
-  <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a><a href="#book">Book Now</a>
+  <a href="#home">Home</a><a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#faq">FAQ</a><a href="#book">Book Now</a>
   <a href="#" id="menuInstall" class="menu-install">📲 Add to Home</a>
   <button class="lang-btn menu-lang" id="menuLang" title="Language / Wika"><b>EN</b> | FIL</button>
 </div>
 
 <!-- HERO -->
-<header class="hero section" id="home">
+<header class="hero section" id="home" data-page="home">
   <div class="hero-bg"><img src="img/full/parada-ng-bayan-2025-3.jpg" alt="" fetchpriority="high"></div>
   <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
@@ -479,16 +496,27 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </header>
 
-<div class="marquee"><div class="track" id="mq">
+<!-- FEATURED (home) -->
+<section class="featured" data-page="home">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow" data-fil="Mga piling gawa">Selected work</span><h2 class="title" data-fil="Mga bagong <em>coverage</em>">Recent <em>coverage</em></h2></div>
+      <a href="#portfolio" class="btn"><span data-fil="Buong portfolio">View portfolio</span> <span class="arr">→</span></a>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</section>
+
+<div class="marquee" data-page="home"><div class="track" id="mq">
   <span>Weddings</span><span>Debuts</span><span>Corporate</span><span>Concerts</span><span>Birthdays</span><span>Prenup Films</span><span>Same-Day Edit</span><span>Drone Coverage</span>
 </div></div>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" data-page="about">
   <div class="wrap about-grid">
     <div class="about-img rv"><img src="img/procession-night.jpg" alt="Night fiesta procession by Higanteng Lente" loading="lazy"><span class="tag">Behind the Lens</span></div>
     <div class="about-txt rv">
-      <span class="eyebrow">(01) — The Studio</span>
+      <span class="eyebrow">The Studio</span>
       <p class="lead" data-fil="Hindi lang kami kumukuha ng litrato. Kinukuha namin ang pakiramdam ng araw na iyon.">We don't just take pictures. We capture how the day felt.</p>
       <p data-fil="Ang Higanteng Lente ay photo at video production team para sa mga event na mahalaga. Mula sa unang luha sa altar hanggang sa huling sayaw — hindi mo kami mapapansin, pero wala kaming makakaligtaan. Bawat gallery ay inedit nang isa-isa, at bawat video ay ginagawang parang pelikula.">Higanteng Lente is a photo and video production team for events that matter. From the first tear at the altar to the last dance — we stay invisible, and we miss nothing. Every gallery is hand-edited, every film is scored and cut like a story.</p>
       <div class="stats">
@@ -501,10 +529,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- SERVICES -->
-<section class="services" id="services">
+<section class="services" id="services" data-page="services">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">(02) — Services</span><h2 class="title">What we <em>cover</em></h2></div>
+      <div><span class="eyebrow">Services</span><h2 class="title">What we <em>cover</em></h2></div>
       <p>Full crew coverage, from prep to after-party. Photo, film, or both.</p>
     </div>
     <div class="svc-list">
@@ -519,10 +547,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- PORTFOLIO -->
-<section id="portfolio">
+<section id="portfolio" data-page="portfolio">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">(03) — Selected Work</span><h2 class="title">Port<em>folio</em></h2></div>
+      <div><span class="eyebrow">Selected Work</span><h2 class="title">Port<em>folio</em></h2></div>
       <div class="filters" id="filters">
         <button class="on" data-f="all">All</button>
         <button data-f="semana">Semana Santa</button>
@@ -535,7 +563,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- REEL -->
-<section class="reel section">
+<section class="reel section" data-page="home">
   <img src="img/salubong-2026-9.jpg" alt="" loading="lazy">
   <div class="inner rv">
     <span class="eyebrow">Showreel 2026</span>
@@ -545,10 +573,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- PACKAGES -->
-<section id="packages">
+<section id="packages" data-page="packages">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">(04) — Packages</span><h2 class="title">Choose your <em>coverage</em></h2></div>
+      <div><span class="eyebrow">Packages</span><h2 class="title">Choose your <em>coverage</em></h2></div>
       <p data-fil="Lahat ng package may kasamang online gallery at full-res downloads. 30% downpayment para ma-lock ang date.">Every package includes an online gallery and full-resolution downloads. A 30% downpayment locks in your date.</p>
     </div>
     <div class="pk-grid">
@@ -579,10 +607,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- TEAM -->
-<section id="team" style="padding-top:0">
+<section id="team" data-page="about" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">(05) — The Crew</span><h2 class="title">Behind the <em>lens</em></h2></div>
+      <div><span class="eyebrow">The Crew</span><h2 class="title">Behind the <em>lens</em></h2></div>
     </div>
     <div class="team-grid">
       <div class="member rv"><div class="ph"><img src="https://picsum.photos/seed/hl-team-a/600/800?grayscale" alt=""></div><h4>Juan Dela Cruz</h4><span>Founder · Lead Photographer</span></div>
@@ -594,10 +622,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="testi">
+<section class="testi" data-page="home">
   <div class="wrap">
     <div class="quote">
-      <span class="eyebrow">(06) — Kind Words</span>
+      <span class="eyebrow">Kind Words</span>
       <p class="q" id="q" style="margin-top:30px"></p>
       <p class="who" id="qw"></p>
       <div class="dots" id="dots"></div>
@@ -606,10 +634,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- BOOKING -->
-<section id="book">
+<section id="book" data-page="book">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">(07) — Reserve a Date</span><h2 class="title">Book &amp; <em>pay online</em></h2></div>
+      <div><span class="eyebrow">Reserve a Date</span><h2 class="title">Book &amp; <em>pay online</em></h2></div>
       <p data-fil="Apat na hakbang lang. Mag-downpayment ng 30% via GCash, Maya, card o QR Ph para ma-secure ang petsa mo.">Four quick steps. Pay a 30% downpayment via GCash, Maya, card or QR Ph to secure your date.</p>
     </div>
 
@@ -730,10 +758,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- FAQ -->
-<section id="faq" style="border-top:1px solid var(--line)">
+<section id="faq" data-page="faq">
   <div class="wrap faq-wrap">
     <div class="sec-head rv" style="display:block">
-      <span class="eyebrow">(08) — FAQ</span>
+      <span class="eyebrow">FAQ</span>
       <h2 class="title" data-fil="Mga <em>tanong</em>">Good to <em>know</em></h2>
     </div>
     <div class="faq rv">
@@ -749,7 +777,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </section>
 
 <!-- CTA -->
-<section class="cta-band" style="border-top:1px solid var(--line)">
+<section class="cta-band" data-page="home about services portfolio packages faq" style="border-top:1px solid var(--line)">
   <div class="wrap rv">
     <span class="eyebrow">Let's make something giant</span>
     <h2 style="margin:24px 0 40px">Your story,<br><em>our lens.</em></h2>
@@ -761,7 +789,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   <div class="wrap">
     <div class="foot-grid">
       <div><a href="#home" class="logo" style="margin-bottom:16px"><img class="mark" src="icons/lens.svg" alt="" width="38" height="38">HIGANTENG LENTE</a><p>Event photography &amp; cinematic films. Based in the Philippines, available nationwide.</p></div>
-      <div><h5>Studio</h5><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a></div>
+      <div><h5>Pages</h5><a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#book">Book</a></div>
       <div><h5>Contact</h5><p>hello@higantenglente.ph</p><p>+63 917 000 0000</p><p>Mon–Sat · 9AM–7PM</p></div>
       <div><h5>Follow</h5><a href="https://www.facebook.com/Higanteng.Lente.prod/" target="_blank" rel="noopener">Facebook</a><a href="https://m.me/Higanteng.Lente.prod" target="_blank" rel="noopener">Messenger</a><a href="#faq">FAQ</a><button class="share-btn" id="shareSite" data-fil="↗ I-share ang site">↗ Share this site</button></div>
     </div>
@@ -1062,6 +1090,29 @@ $('#shareSite').onclick=async()=>{
 };
 langHooks.push(()=>{if(S.step===4)payDetail()});
 render();
+
+/* ===== Featured work sa Home (galing sa portfolio) ===== */
+$('#featGrid').innerHTML=[0,1,3,4,6,9,2].map(i=>works[i]).map(w=>`<a href="#portfolio" class="rv"><img loading="lazy" decoding="async" src="${w[3]}" alt="${w[1]}"><span>${w[2]}</span></a>`).join('');
+$$('#featGrid .rv').forEach(el=>io.observe(el));
+
+/* ===== Pages (hash router): #home #about #services #portfolio #packages #book #faq ===== */
+const PAGE_TITLES={home:'',about:'Studio',services:'Services',portfolio:'Portfolio',packages:'Packages',book:'Book',faq:'FAQ'};
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||'home';
+  const el=document.getElementById(h);
+  const page=(h in PAGE_TITLES)?h:(el?.closest('[data-page]')?.dataset.page.split(' ')[0]||'home');
+  document.body.dataset.route=page;
+  const shown=[];
+  $$('[data-page]').forEach(s=>{const on=s.dataset.page.split(' ').includes(page);s.hidden=!on;s.classList.remove('page-first');if(on)shown.push(s)});
+  if(page!=='home'&&shown[0])shown[0].classList.add('page-first');
+  $$('.links a, #mmenu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
+  document.title=(PAGE_TITLES[page]?PAGE_TITLES[page]+' — ':'')+'Higanteng Lente — Photo & Film Studio';
+  const de=document.documentElement;de.style.scrollBehavior='auto';
+  if(el&&h!==page)el.scrollIntoView();else scrollTo(0,0);   // hal. #team → Studio page, sa Team section
+  de.style.scrollBehavior='';
+}
+addEventListener('hashchange',route);
+route();
 
 /* language toggle */
 $$('.lang-btn').forEach(b=>b.onclick=()=>setLang(LANG==='fil'?'en':'fil'));
