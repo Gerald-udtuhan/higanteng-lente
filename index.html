@@ -159,7 +159,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .lb{position:fixed;inset:0;background:rgba(5,5,5,.96);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
 .lb.open{display:flex;animation:fade .4s}
 @keyframes fade{from{opacity:0}}
-.lb img{max-height:82vh;max-width:min(1100px,100%);object-fit:contain;filter:grayscale(1)}
+.lb img{max-height:82vh;max-width:min(1100px,100%);object-fit:contain}
 .lb .lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--silver)}
 .lb button{position:absolute;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:12px}
 .lb .x{top:16px;right:16px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
@@ -415,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
 <!-- HERO -->
 <header class="hero section" id="home">
-  <div class="hero-bg"><img src="https://picsum.photos/seed/hl-hero-stage/1920/1200?grayscale" alt=""></div>
+  <div class="hero-bg"><img src="img/festival-lights-2.jpg" alt="" fetchpriority="high"></div>
   <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="hero-meta">
@@ -440,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap about-grid">
-    <div class="about-img rv"><img src="https://picsum.photos/seed/hl-camera-man/900/1125?grayscale" alt="Photographer at work"><span class="tag">Behind the Lens</span></div>
+    <div class="about-img rv"><img src="img/procession-night.jpg" alt="Night fiesta procession by Higanteng Lente" loading="lazy"><span class="tag">Behind the Lens</span></div>
     <div class="about-txt rv">
       <span class="eyebrow">(01) — The Studio</span>
       <p class="lead" data-fil="Hindi lang kami kumukuha ng litrato. Kinukuha namin ang pakiramdam ng araw na iyon.">We don't just take pictures. We capture how the day felt.</p>
@@ -478,11 +478,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
       <div><span class="eyebrow">(03) — Selected Work</span><h2 class="title">Port<em>folio</em></h2></div>
       <div class="filters" id="filters">
         <button class="on" data-f="all">All</button>
-        <button data-f="wedding">Wedding</button>
-        <button data-f="debut">Debut</button>
-        <button data-f="corporate">Corporate</button>
-        <button data-f="concert">Concert</button>
-        <button data-f="film">Films</button>
+        <button data-f="procession">Processions</button>
+        <button data-f="festival">Festivals</button>
+        <button data-f="pageant">Pageants</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -491,7 +489,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
 <!-- REEL -->
 <section class="reel section">
-  <img src="https://picsum.photos/seed/hl-reel-crowd/1920/1080?grayscale" alt="">
+  <img src="img/festival-lights-1.jpg" alt="" loading="lazy">
   <div class="inner rv">
     <span class="eyebrow">Showreel 2026</span>
     <h2>Every frame,<em>a forever.</em></h2>
@@ -761,18 +759,19 @@ addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.c
 document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.item,.addon')));
 
 /* portfolio */
+// [category, title, label, file, width, height] — mga totoong kuha mula sa Higanteng Lente Facebook page
 const works=[
- ['wedding','Ana & Miguel','Tagaytay',800,1100],['concert','Live at The Fort','Concert',800,600],
- ['debut','Sofia at 18','Debut',800,1000],['corporate','Brand Launch 2026','Corporate',800,560],
- ['film','Ana & Miguel — Film','Wedding Film',800,500],['wedding','Bea & Carlo','Batangas',800,1050],
- ['concert','Midnight Set','Concert',800,1000],['debut','Grand Entrance','Debut',800,620],
- ['corporate','Year-End Gala','Corporate',800,1000],['wedding','First Dance','Manila',800,620],
- ['film','Sofia — Debut Film','Debut Film',800,520],['wedding','Vows','Cebu',800,1000],
+ ['procession','Fiesta Procession','Procession','img/procession-1.jpg',1200,1600],
+ ['festival','Festival of Lights','Festival','img/festival-lights-2.jpg',1600,1200],
+ ['procession','Night Procession','Procession','img/procession-night.jpg',1200,1600],
+ ['pageant','Fiesta Queen','Pageant','img/fiesta-queen.jpg',1600,1205],
+ ['procession','Saint on the Carroza','Procession','img/procession-2.jpg',1205,1600],
+ ['festival','Lanterns over the Street','Festival','img/festival-lights-1.jpg',1600,1205],
+ ['procession','Devotion — Detail','Procession','img/procession-detail.jpg',1205,1600],
 ];
 const grid=$('#grid');
 grid.innerHTML=works.map((w,i)=>`<figure class="item rv" data-c="${w[0]}" data-i="${i}">
- <img loading="lazy" src="https://picsum.photos/seed/hl-work-${i}/${w[3]}/${w[4]}?grayscale" alt="${w[1]}">
- ${w[0]==='film'?'<span class="play">▶</span>':''}
+ <img loading="lazy" decoding="async" src="${w[3]}" width="${w[4]}" height="${w[5]}" alt="${w[1]}">
  <figcaption class="cap"><div><small>${w[2]}</small><b>${w[1]}</b></div><span>↗</span></figcaption></figure>`).join('');
 $$('#filters button').forEach(b=>b.onclick=()=>{
   $$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -781,7 +780,7 @@ $$('#filters button').forEach(b=>b.onclick=()=>{
 let lbI=0;
 const visible=()=>$$('.item:not(.hide)');
 const showLb=i=>{const v=visible();lbI=(i+v.length)%v.length;const it=v[lbI],w=works[it.dataset.i];
-  $('#lbImg').src=`https://picsum.photos/seed/hl-work-${it.dataset.i}/1400/${Math.round(1400*w[4]/w[3])}?grayscale`;
+  $('#lbImg').src=w[3];
   $('#lbCap').textContent=w[1]+' — '+w[2];$('#lb').classList.add('open')};
 grid.onclick=e=>{const it=e.target.closest('.item');if(it)showLb(visible().indexOf(it))};
 $('#lbX').onclick=()=>$('#lb').classList.remove('open');
