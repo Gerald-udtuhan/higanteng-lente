@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Higanteng Lente — Photo & Film Studio</title>
 <meta name="description" content="Higanteng Lente — event photography and cinematic videography. Weddings, debuts, corporate events, concerts.">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="icon" type="image/png" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -260,7 +260,19 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .dp b{font-weight:700}
 .secure{margin-top:16px;font-size:.72rem;color:var(--mute);display:flex;gap:8px;align-items:center}
 
-.pay-methods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.pay-methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:20px}
+.acct{display:grid;gap:4px}
+.acct .amt{font-family:var(--serif);font-size:2.4rem;line-height:1;margin:4px 0 14px}
+.acct-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.acct-row span:first-child{color:var(--mute);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.acct-row b{font-weight:600;text-align:right;word-break:break-word}
+.copy{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px;margin-left:10px;color:var(--silver);flex-shrink:0}
+.copy:hover{border-color:var(--white);color:var(--white)}
+.acct-qr{width:180px;margin:18px auto 4px;background:#fff;padding:8px}
+.acct-steps{margin:18px 0 0 18px;color:var(--silver);font-size:.88rem;display:grid;gap:6px}
+.instapay{margin-top:14px;font-size:.8rem;color:var(--mute)}
+.send-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.send-btns .btn{padding:14px 20px}
 .pay-amt{display:flex;gap:10px;margin-bottom:28px}
 .pay-amt .opt{flex:1}
 .pay-detail{border:1px solid var(--line);padding:26px;min-height:180px}
@@ -618,36 +630,39 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
         <!-- step 4 -->
         <div class="panel" data-step="4">
-          <h3>Payment</h3>
+          <h3 data-fil="Magbayad">Payment</h3>
           <p class="eyebrow" style="margin-bottom:12px" data-fil="Halaga">Amount</p>
           <div class="pay-amt" id="amtOpts">
             <button class="opt on" data-v="dp"><b>30% Downpayment</b><small id="amtDp"></small></button>
             <button class="opt" data-v="full"><b>Full Payment</b><small id="amtFull"></small></button>
           </div>
-          <p class="eyebrow" style="margin-bottom:12px" data-fil="Tinatanggap">We accept</p>
-          <div class="pay-methods">
-            <div class="opt"><b>GCash</b><small>E-wallet</small></div>
-            <div class="opt"><b>Maya</b><small>E-wallet</small></div>
-            <div class="opt"><b>Card</b><small>Visa / MC</small></div>
-            <div class="opt"><b>QR Ph</b><small>Any bank app</small></div>
-          </div>
-          <div class="pay-detail">
-            <p data-fil="Ire-redirect ka sa secure checkout page ng <b>PayMongo</b> para pumili ng paraan ng bayad at magbayad.">You'll be redirected to <b>PayMongo</b>'s secure checkout page to choose a payment method and pay.</p>
-            <p class="muted" style="margin-top:12px" data-fil="Hindi dumadaan sa amin ang card o wallet details mo. Babalik ka rito pagkatapos magbayad, at may email receipt ka mula sa PayMongo.">Your card and wallet details never pass through us. You'll come back here after paying, and PayMongo will email you a receipt.</p>
+          <p class="eyebrow" style="margin-bottom:12px" data-fil="Saan ka magbabayad?">Pay with</p>
+          <div class="pay-methods" id="payOpts"></div>
+          <div class="pay-detail" id="payDetail"></div>
+          <div class="row2" style="margin-top:26px">
+            <div class="field"><label for="txnRef" data-fil="Reference no. ng transfer">Transfer reference no.</label><input id="txnRef" inputmode="text" autocomplete="off" placeholder="e.g. 1234 567 890123" data-fil-ph="hal. 1234 567 890123"></div>
+            <div class="field"><label for="payer" data-fil="Pangalan sa account na pinagbayaran">Name on the paying account</label><input id="payer" autocomplete="off"></div>
           </div>
           <p class="err" id="e4"></p>
-          <div class="nav-btns"><button class="btn" data-prev>← Back</button><button class="btn solid" id="payBtn">Pay Now <span class="arr">→</span></button></div>
+          <div class="nav-btns"><button class="btn" data-prev>← Back</button><button class="btn solid" id="payBtn"><span data-fil="I-submit ang booking">Submit booking</span> <span class="arr">→</span></button></div>
         </div>
 
-        <!-- done -->
+        <!-- submitted -->
         <div class="panel" data-step="5">
           <div class="success">
             <div class="chk">✓</div>
-            <h3 style="margin-bottom:8px" data-fil="Salamat! Booked na kayo.">Thank you! You're booked.</h3>
-            <p class="muted" id="doneLead">Payment received. Your reference number:</p>
+            <h3 style="margin-bottom:8px" data-fil="Halos tapos na! I-send ang booking mo.">Almost done! Send us your booking.</h3>
+            <p class="muted" data-fil="Booking reference mo:">Your booking reference:</p>
             <div class="ref" id="refNo"></div>
             <p class="muted" id="doneMsg"></p>
-            <div style="margin-top:30px"><button class="btn" id="again">Book another event</button></div>
+            <div class="send-btns">
+              <a class="btn solid" id="sendMsgr" target="_blank" rel="noopener">Messenger</a>
+              <a class="btn" id="sendEmail">Email</a>
+              <a class="btn" id="sendSms">SMS</a>
+              <button class="btn" id="copyBooking" data-fil="Kopyahin">Copy details</button>
+            </div>
+            <p class="muted" style="max-width:460px;margin:18px auto 0" data-fil="Isama ang screenshot ng resibo mo. Kukumpirmahin namin ang booking sa loob ng 24 oras kapag na-verify na ang bayad.">Attach a screenshot of your receipt. We'll confirm your booking within 24 hours once the payment is verified.</p>
+            <div style="margin-top:30px"><button class="btn" id="again" data-fil="Mag-book ng iba pang event">Book another event</button></div>
           </div>
         </div>
       </div>
@@ -661,7 +676,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
         <div id="sAdd"></div>
         <div class="sum-total"><span class="eyebrow">Total</span><b id="sTotal">₱0</b></div>
         <div class="dp"><span>Downpayment (30%)</span><b id="sDp">₱0</b></div>
-        <p class="secure">🔒 Secure checkout · Balance due 7 days before event</p>
+        <p class="secure" data-fil="📲 GCash · Maya · Bank transfer / InstaPay · Bayaran ang balance 7 araw bago ang event">📲 GCash · Maya · Bank transfer / InstaPay · Balance due 7 days before the event</p>
       </aside>
     </div>
   </div>
@@ -691,7 +706,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
 <!-- Add to Home Screen -->
 <div class="install-bar" id="installBar" role="dialog" aria-label="Install the app">
-  <img src="/icons/icon-192.png" alt="">
+  <img src="icons/icon-192.png" alt="">
   <div class="t"><b>Higanteng Lente App</b><small data-fil="Idagdag sa home screen — mabilis buksan, parang app.">Add to your home screen — opens fast, just like an app.</small></div>
   <button class="btn solid" id="installBtn">Add</button>
   <button class="close" id="installClose" aria-label="Close">✕</button>
@@ -793,16 +808,32 @@ const setQ=i=>{qi=i;$('#q').style.opacity=0;setTimeout(()=>{$('#q').textContent=
   $$('#dots button').forEach((d,j)=>d.classList.toggle('on',j===i))};
 $$('#dots button').forEach((d,i)=>d.onclick=()=>setQ(i));setQ(0);setInterval(()=>setQ((qi+1)%qs.length),6000);
 
+/* ===== STUDIO SETTINGS — PALITAN NG TOTOONG DETALYE =====
+   Dito lang babaguhin ang mga account number, contact at Messenger page. */
+const STUDIO={
+  email:'hello@higantenglente.ph',
+  sms:'+639170000000',             // mobile number para sa SMS
+  messenger:'higantenglente',      // Facebook Page username → m.me/higantenglente
+  accounts:[                       // qr: path ng QR image (hal. 'img/gcash-qr.png'), '' kung wala
+    {id:'gcash',label:'GCash',type:'E-wallet',app:'GCash',name:'Higanteng Lente Productions',number:'0917 000 0000',qr:''},
+    {id:'maya',label:'Maya',type:'E-wallet',app:'Maya',name:'Higanteng Lente Productions',number:'0917 000 0000',qr:''},
+    {id:'bdo',label:'BDO',type:'Bank',app:'BDO Online',name:'Higanteng Lente Productions',number:'0000 0000 0000',qr:''},
+    {id:'bpi',label:'BPI',type:'Bank',app:'BPI',name:'Higanteng Lente Productions',number:'0000 0000 00',qr:''},
+    {id:'ub',label:'UnionBank',type:'Bank',app:'UnionBank Online',name:'Higanteng Lente Productions',number:'0000 0000 0000',qr:''},
+  ],
+};
+
 /* ===== BOOKING ===== */
 const PK={essential:['Essential',18000],signature:['Signature',35000],cinematic:['Cinematic',60000]};
 const AD={drone:['Drone',8000],sde:['Same-Day Edit',12000],album:['Layflat Album',6500],extra:['Extra 2 hrs',5000]};
-const S={step:1,ev:null,date:'',venue:'',pk:null,add:new Set(),amt:'dp'};
+const S={step:1,ev:null,date:'',venue:'',pk:null,add:new Set(),amt:'dp',pay:STUDIO.accounts[0].id};
 const dIn=$('#date');const minD=new Date();minD.setDate(minD.getDate()+7);dIn.min=minD.toISOString().slice(0,10);
 
 function single(groupSel,key,cb){$$(groupSel+' .opt').forEach(b=>b.onclick=()=>{
   $$(groupSel+' .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[key]=b.dataset.v;cb&&cb();render()})}
 const setSingle=(groupSel,v)=>$$(groupSel+' .opt').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-single('#evOpts','ev');single('#pkOpts','pk');single('#amtOpts','amt');
+$('#payOpts').innerHTML=STUDIO.accounts.map(a=>`<button class="opt${a.id===S.pay?' on':''}" data-v="${a.id}"><b>${a.label}</b><small>${a.type}</small></button>`).join('');
+single('#evOpts','ev');single('#pkOpts','pk');single('#amtOpts','amt',payDetail);single('#payOpts','pay',payDetail);
 $$('#addons .addon').forEach(a=>a.onclick=e=>{e.preventDefault();const v=a.dataset.v;
   S.add.has(v)?S.add.delete(v):S.add.add(v);a.classList.toggle('on');a.querySelector('.bx').textContent=S.add.has(v)?'✓':'';render()});
 dIn.oninput=()=>{S.date=dIn.value;render()};$('#venue').oninput=e=>{S.venue=e.target.value;render()};
@@ -820,11 +851,39 @@ function render(){
   const T=total(),dp=Math.round(T*.3);
   $('#sTotal').textContent=peso(T);$('#sDp').textContent=peso(dp);
   $('#amtDp').textContent=peso(dp);$('#amtFull').textContent=peso(T);
-  $('#payBtn').innerHTML=`Pay ${peso(S.amt==='dp'?dp:T)} <span class="arr">→</span>`;
 }
+const amountDue=()=>S.amt==='dp'?Math.round(total()*.3):total();
+const acct=()=>STUDIO.accounts.find(a=>a.id===S.pay);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function payDetail(){
+  const a=acct(),amt=peso(amountDue()),wallet=a.type==='E-wallet';
+  $('#payDetail').innerHTML=`<div class="acct">
+    <span class="eyebrow">${t('Send exactly','Ipadala ang eksaktong halaga')}</span>
+    <div class="amt">${amt}</div>
+    <div class="acct-row"><span>${wallet?'E-wallet':t('Bank','Bangko')}</span><b>${esc(a.label)}</b></div>
+    <div class="acct-row"><span>${t('Account name','Pangalan')}</span><b>${esc(a.name)}</b></div>
+    <div class="acct-row"><span>${wallet?t('Mobile no.','Mobile no.'):t('Account no.','Account no.')}</span><span style="display:flex;align-items:center"><b>${esc(a.number)}</b><button class="copy" data-copy="${esc(a.number.replace(/\s/g,''))}">${t('Copy','Kopyahin')}</button></span></div>
+    ${a.qr?`<img class="acct-qr" src="${esc(a.qr)}" alt="${esc(a.label)} QR">`:''}
+    <ol class="acct-steps">
+      <li>${t(`Open your <b>${esc(a.app)}</b> app${wallet?'':' (or any bank app via InstaPay)'}.`,`Buksan ang <b>${esc(a.app)}</b> app${wallet?'':' (o kahit anong bank app gamit ang InstaPay)'}.`)}</li>
+      <li>${wallet?t('Tap <b>Send</b> / <b>Send Money</b> and enter the number above.','Pindutin ang <b>Send</b> / <b>Send Money</b> at ilagay ang number sa itaas.'):t('Tap <b>Transfer</b> and enter the account above.','Pindutin ang <b>Transfer</b> at ilagay ang account sa itaas.')}</li>
+      <li>${t(`Send <b>${amt}</b>, then copy the <b>reference number</b> from your receipt.`,`Ipadala ang <b>${amt}</b>, tapos kopyahin ang <b>reference number</b> sa resibo.`)}</li>
+    </ol>
+    <p class="instapay">${t('Using another bank (Landbank, Metrobank, RCBC, Security Bank, SeaBank…)? Send via <b>InstaPay</b> to any account above.','Ibang bangko (Landbank, Metrobank, RCBC, Security Bank, SeaBank…)? Mag-send gamit ang <b>InstaPay</b> sa kahit anong account sa itaas.')}</p>
+  </div>`;
+}
+async function copyText(txt){
+  try{await navigator.clipboard.writeText(txt)}catch{
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity=0;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch{}ta.remove();
+  }
+  toast(t('Copied!','Nakopya na!'));
+}
+$('#payDetail').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(b.dataset.copy)});
 function go(n){
   S.step=n;$$('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
   $$('#steps div').forEach((s,i)=>{s.classList.toggle('on',i+1===n);s.classList.toggle('done',i+1<n)});
+  if(n===4)payDetail();
   $('#book').scrollIntoView({behavior:'smooth'});
 }
 function validate(n){
@@ -838,39 +897,44 @@ function validate(n){
 $$('[data-next]').forEach(b=>b.onclick=()=>{if(validate(S.step))go(S.step+1)});
 $$('[data-prev]').forEach(b=>b.onclick=()=>go(S.step-1));
 
-/* PayMongo checkout — ang server (server.js) ang nagko-compute ng presyo at gumagawa ng checkout session */
-$('#payBtn').onclick=async()=>{
-  const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="loader"></span> '+t('Redirecting to PayMongo…','Papunta sa PayMongo…');$('#e4').textContent='';
-  try{
-    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      event:S.ev,date:S.date,venue:S.venue,package:S.pk,addons:[...S.add],amountType:S.amt,
-      name:$('#name').value,email:$('#email').value,phone:$('#phone').value,guests:$('#guests').value,notes:$('#notes').value})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.checkout_url)throw new Error(j.error||t('Could not start the payment. Please try again.','Hindi ma-start ang payment. Subukan ulit.'));
-    location.href=j.checkout_url;
-  }catch(e){$('#e4').textContent=e.message;b.disabled=false;render()}
+/* Submit: customer pays via GCash / Maya / bank app, then sends the booking to the studio */
+let bookingText='';
+$('#payBtn').onclick=()=>{
+  const txn=$('#txnRef').value.trim(),payer=$('#payer').value.trim();
+  const err=m=>{$('#e4').textContent=m;return false};
+  if(!/^[A-Za-z0-9 -]{6,30}$/.test(txn))return err(t('Please enter the reference number from your payment receipt.','Ilagay ang reference number mula sa resibo ng bayad mo.'));
+  if(!payer)return err(t('Please enter the name on the account you paid from.','Ilagay ang pangalan sa account na pinagbayaran mo.'));
+  $('#e4').textContent='';
+  const a=acct(),ref='HL-'+Array.from(crypto.getRandomValues(new Uint8Array(3)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const addons=[...S.add].map(x=>AD[x][0]).join(', ');
+  bookingText=[
+    `NEW BOOKING — ${ref}`,
+    `Event: ${S.ev} — ${fmtDate(S.date)}`,
+    `Venue: ${S.venue||'-'}`,
+    `Package: ${PK[S.pk][0]} (${peso(PK[S.pk][1])})${addons?' + '+addons:''}`,
+    `Total: ${peso(total())}`,
+    `Paid: ${peso(amountDue())} (${S.amt==='dp'?'30% downpayment':'full payment'}) via ${a.label}`,
+    `Transfer ref no.: ${txn}`,
+    `Paid from: ${payer}`,
+    ``,
+    `Name: ${$('#name').value.trim()}`,
+    `Email: ${$('#email').value.trim()}`,
+    `Mobile: ${$('#phone').value.trim()}`,
+    `Guests: ${$('#guests').value}`,
+    `Notes: ${$('#notes').value.trim()||'-'}`,
+  ].join('\n');
+  const enc=encodeURIComponent(bookingText),subj=encodeURIComponent(`Booking ${ref} — ${S.ev} ${S.date}`);
+  $('#refNo').textContent=ref;
+  $('#doneMsg').textContent=`${peso(amountDue())} via ${a.label} · ${PK[S.pk][0]} · ${S.ev} — ${fmtDate(S.date)}`;
+  $('#sendMsgr').href=`https://m.me/${encodeURIComponent(STUDIO.messenger)}?text=${enc}`;
+  $('#sendEmail').href=`mailto:${STUDIO.email}?subject=${subj}&body=${enc}`;
+  $('#sendSms').href=`sms:${STUDIO.sms}?&body=${enc}`;
+  go(5);
 };
-
-/* pagbalik galing PayMongo */
-(async()=>{
-  const p=new URLSearchParams(location.search);
-  if(p.has('cancelled')){toast(t('Payment was cancelled. You can try again.','Na-cancel ang payment. Pwede mong subukan ulit.'));history.replaceState(null,'',location.pathname+'#book');return}
-  const ref=p.get('ref');if(!ref)return;
-  history.replaceState(null,'',location.pathname+'#book');
-  $('#refNo').textContent=ref;$('#doneLead').textContent=t('Confirming your payment…','Kinukumpirma ang payment…');go(5);
-  for(let i=0;i<6;i++){
-    try{const r=await fetch('/api/booking?ref='+encodeURIComponent(ref)),j=await r.json();
-      if(r.ok&&j.status==='paid'){
-        $('#doneLead').textContent=t('Payment received. Your reference number:','Natanggap ang bayad. Reference number mo:');
-        $('#doneMsg').textContent=`${peso(j.amountPaid)}${j.paymentMethod?' via '+j.paymentMethod.toUpperCase():''} · ${j.package} · ${j.event} — ${fmtDate(j.date)}. `+t('PayMongo has emailed your receipt.','May email receipt ka mula sa PayMongo.');
-        return}
-    }catch{}
-    await new Promise(r=>setTimeout(r,2500));
-  }
-  $('#doneLead').textContent=t('We could not confirm your payment yet. Save this reference number and message us:','Hindi pa nakukumpirma ang payment. I-save ang reference number na ito at i-message kami:');
-  $('.success .chk').textContent='…';
-})();
-$('#again').onclick=()=>{location.href=location.pathname+'#book';location.reload()};
+$('#sendMsgr').addEventListener('click',()=>copyText(bookingText)); // Messenger can drop prefilled text, so copy it too
+$('#copyBooking').onclick=()=>copyText(bookingText);
+$('#again').onclick=()=>{location.hash='book';location.reload()};
+langHooks.push(()=>{if(S.step===4)payDetail()});
 render();
 
 /* language toggle */
@@ -965,7 +1029,7 @@ applyLang();
     $('#updNow').onclick=()=>{$('#updNow').disabled=true;$('#updNow').textContent=t('Updating…','Ina-update…');worker.postMessage('skipWaiting')};
     $('#updLater').onclick=()=>pop.remove();
   };
-  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(reg=>{
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
     if(reg.waiting&&navigator.serviceWorker.controller)showUpdatePopup(reg.waiting);
     reg.addEventListener('updatefound',()=>{const nw=reg.installing;
       nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdatePopup(nw)})});

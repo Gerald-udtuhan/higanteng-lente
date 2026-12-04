@@ -1,10 +1,12 @@
 // Higanteng Lente service worker — offline shell + installability
-// Palitan ang VERSION tuwing may bagong update → lalabas ang "I-update ngayon" popup sa users
-const VERSION = 'hl-v3';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+// Palitan ang VERSION tuwing may bagong update → lalabas ang "Update now" popup sa users
+const VERSION = 'hl-v4';
+// Relative paths: gumagana sa root domain at sa GitHub Pages (/higanteng-lente/)
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const HOME = new URL('./', self.location).href;
 
 self.addEventListener('install', e => {
-  // Hindi agad papalit: hihintayin ang "I-update ngayon" ng user (message 'skipWaiting')
+  // Hindi agad papalit: hihintayin ang "Update now" ng user (message 'skipWaiting')
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
 });
 
@@ -21,18 +23,17 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Huwag i-cache ang API (bookings/payments) at mga request na hindi GET
-  if (req.method !== 'GET' || url.pathname.startsWith('/api/')) return;
 
   // Pages: network muna (laging bago), cache kapag offline
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(VERSION).then(c => c.put('/', copy));
+        caches.open(VERSION).then(c => c.put(HOME, copy));
         return res;
-      }).catch(() => caches.match('/'))
+      }).catch(() => caches.match(HOME))
     );
     return;
   }
@@ -40,7 +41,7 @@ self.addEventListener('fetch', e => {
   // Ibang files (icons, fonts, images): cache muna, saka network
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res.ok && (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com|picsum\.photos|fastly\.picsum/.test(url.host))) {
+      if (res.ok && (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com|picsum\.photos/.test(url.host))) {
         const copy = res.clone();
         caches.open(VERSION).then(c => c.put(req, copy));
       }
