@@ -1017,7 +1017,8 @@ applyLang();
   // Service worker + update popup (bagong version → "I-update ngayon / Mamaya")
   if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
   let reloading=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+  const hadController=!!navigator.serviceWorker.controller; // first visit: walang reload
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!hadController)return;reloading=true;location.reload()});
   const showUpdatePopup=worker=>{
     if($('#updPop'))return;
     const pop=document.createElement('div');
