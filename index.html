@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Higanteng Lente","description":"Event photography and cinematic videography — fiestas, Holy Week, weddings, debuts and corporate events.","url":"https://gerald-udtuhan.github.io/higanteng-lente/","image":"https://gerald-udtuhan.github.io/higanteng-lente/img/full/parada-ng-bayan-2025-3.jpg","areaServed":"PH","priceRange":"₱18,000 – ₱60,000","sameAs":["https://www.facebook.com/Higanteng.Lente.prod/"]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/svg+xml" href="icons/lens.svg">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,8 +73,8 @@ nav.top{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4
 nav.top.scrolled{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);padding:14px 0;border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:700;letter-spacing:.06em;font-size:1.05rem}
-.logo .mark{width:34px;height:34px;border:1.5px solid var(--white);border-radius:50%;display:grid;place-items:center;position:relative}
-.logo .mark::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--white)}
+.logo .mark{width:38px;height:38px;display:block;flex-shrink:0;transition:transform 1.2s var(--ease)}
+.logo:hover .mark{transform:rotate(180deg)}
 .links{display:flex;gap:36px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}
 .links a{position:relative;color:var(--silver);transition:color .3s}
 .links a:hover{color:var(--white)}
@@ -417,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 }
 @media (max-width:640px){
   .logo{font-size:.82rem;letter-spacing:.02em;gap:8px}
-  .logo .mark{width:26px;height:26px}.logo .mark::after{width:9px;height:9px}
+  .logo .mark{width:30px;height:30px}
   .nav-install{margin-right:12px;padding:7px 8px;font-size:.58rem;letter-spacing:.06em}
   .hero-foot{grid-template-columns:1fr}
   .opt-grid{grid-template-columns:1fr 1fr}
@@ -440,7 +441,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 <!-- NAV -->
 <nav class="top" id="nav">
   <div class="wrap">
-    <a href="#home" class="logo"><span class="mark"></span>HIGANTENG LENTE</a>
+    <a href="#home" class="logo"><img class="mark" src="icons/lens.svg" alt="" width="38" height="38">HIGANTENG LENTE</a>
     <div class="links">
       <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a>
     </div>
@@ -759,7 +760,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div><a href="#home" class="logo" style="margin-bottom:16px"><span class="mark"></span>HIGANTENG LENTE</a><p>Event photography &amp; cinematic films. Based in the Philippines, available nationwide.</p></div>
+      <div><a href="#home" class="logo" style="margin-bottom:16px"><img class="mark" src="icons/lens.svg" alt="" width="38" height="38">HIGANTENG LENTE</a><p>Event photography &amp; cinematic films. Based in the Philippines, available nationwide.</p></div>
       <div><h5>Studio</h5><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a></div>
       <div><h5>Contact</h5><p>hello@higantenglente.ph</p><p>+63 917 000 0000</p><p>Mon–Sat · 9AM–7PM</p></div>
       <div><h5>Follow</h5><a href="https://www.facebook.com/Higanteng.Lente.prod/" target="_blank" rel="noopener">Facebook</a><a href="https://m.me/Higanteng.Lente.prod" target="_blank" rel="noopener">Messenger</a><a href="#faq">FAQ</a><button class="share-btn" id="shareSite" data-fil="↗ I-share ang site">↗ Share this site</button></div>

@@ -1,6 +1,6 @@
 // Higanteng Lente service worker — offline shell + installability
 // Palitan ang VERSION tuwing may bagong update → lalabas ang "Update now" popup sa users
-const VERSION = 'hl-v9';
+const VERSION = 'hl-v10';
 // Relative paths: gumagana sa root domain at sa GitHub Pages (/higanteng-lente/)
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const HOME = new URL('./', self.location).href;
