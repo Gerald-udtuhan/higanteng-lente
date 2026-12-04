@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Higanteng Lente — Photo & Film Studio</title>
-<meta name="description" content="Higanteng Lente — event photography and cinematic videography. Weddings, debuts, corporate events, concerts.">
+<meta name="description" content="Higanteng Lente — event photography and cinematic videography in the Philippines. Fiestas, Holy Week processions, weddings, debuts, corporate events and concerts. Book online and pay via GCash, Maya or bank transfer.">
+<link rel="canonical" href="https://gerald-udtuhan.github.io/higanteng-lente/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Higanteng Lente">
+<meta property="og:title" content="Higanteng Lente — Photo & Film Studio">
+<meta property="og:description" content="Fiestas, Holy Week, weddings and events — captured in stills and cinematic film. Book online.">
+<meta property="og:url" content="https://gerald-udtuhan.github.io/higanteng-lente/">
+<meta property="og:image" content="https://gerald-udtuhan.github.io/higanteng-lente/img/full/parada-ng-bayan-2025-3.jpg">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1542">
+<meta property="og:locale" content="en_PH">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Higanteng Lente","description":"Event photography and cinematic videography — fiestas, Holy Week, weddings, debuts and corporate events.","url":"https://gerald-udtuhan.github.io/higanteng-lente/","image":"https://gerald-udtuhan.github.io/higanteng-lente/img/full/parada-ng-bayan-2025-3.jpg","areaServed":"PH","priceRange":"₱18,000 – ₱60,000","sameAs":["https://www.facebook.com/Higanteng.Lente.prod/"]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -163,6 +175,34 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .lb .lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--silver)}
 .lb button{position:absolute;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:12px}
 .lb .x{top:16px;right:16px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
+.lb .lb-count{position:absolute;top:28px;left:24px;font-size:.72rem;letter-spacing:.2em;color:var(--mute)}
+.lb img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+@media (max-width:640px){.lb .pv,.lb .nx{top:auto;bottom:60px}}
+/* FAQ */
+.faq-wrap{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.5rem);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:1.4rem;color:var(--mute);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);color:var(--white)}
+.faq details p{color:var(--silver);padding:0 0 26px;max-width:720px;animation:fade .4s}
+/* floating Messenger */
+.fab{position:fixed;right:18px;bottom:18px;z-index:140;width:56px;height:56px;border-radius:50%;background:var(--white);color:var(--black);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .4s var(--ease),bottom .5s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px;height:28px}
+body:has(.install-bar.show) .fab,body:has(.upd-pop) .fab{bottom:110px}
+.share-btn{color:var(--silver);font-size:.9rem;padding:0;text-align:left}
+.share-btn:hover{color:var(--white)}
+/* my bookings */
+.my-bookings{border:1px solid var(--line);padding:20px;margin-bottom:34px;background:var(--ink)}
+.my-bookings h4{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin-bottom:12px}
+.mb-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:14px 0;border-top:1px dashed var(--line);font-size:.88rem}
+.mb-row b{font-family:var(--serif);font-weight:400;font-size:1.05rem;letter-spacing:.06em}
+.mb-row .mb-meta{color:var(--mute);font-size:.8rem;display:block}
+.mb-acts{display:flex;gap:8px}
+.mb-acts button,.mb-acts a{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:8px 10px;color:var(--silver)}
+.mb-acts button:hover,.mb-acts a:hover{border-color:var(--white);color:var(--white)}
 
 /* reel */
 .reel{padding:0;height:min(80vh,760px);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -467,11 +507,12 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
       <p>Full crew coverage, from prep to after-party. Photo, film, or both.</p>
     </div>
     <div class="svc-list">
-      <a href="#book" class="svc rv" data-ev="Wedding"><span class="n">i.</span><h3>Weddings</h3><p>Prep, ceremony, reception. Candid + formal. Cinematic highlight film.</p><span class="go">→</span></a>
-      <a href="#book" class="svc rv" data-ev="Debut"><span class="n">ii.</span><h3>Debuts &amp; Birthdays</h3><p data-fil="18 roses, 18 candles, grand entrance — lahat kuha.">18 roses, 18 candles, the grand entrance — all captured.</p><span class="go">→</span></a>
-      <a href="#book" class="svc rv" data-ev="Corporate"><span class="n">iii.</span><h3>Corporate Events</h3><p>Launches, conferences, year-end parties. Fast turnaround for PR.</p><span class="go">→</span></a>
-      <a href="#book" class="svc rv" data-ev="Concert"><span class="n">iv.</span><h3>Concerts &amp; Shows</h3><p>Low-light stage specialists. Multi-cam live recording.</p><span class="go">→</span></a>
-      <a href="#book" class="svc rv" data-ev="Prenup"><span class="n">v.</span><h3>Prenup &amp; Portraits</h3><p>Location shoots, styled sessions, save-the-date films.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Fiesta"><span class="n">i.</span><h3 data-fil="Pista at Semana Santa">Fiestas &amp; Holy Week</h3><p data-fil="Prusisyon, parada, Salubong, Viernes Santo — buong coverage para sa parokya, bayan at LGU.">Processions, parades, Salubong, Viernes Santo — full coverage for parishes, towns and LGUs.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Wedding"><span class="n">ii.</span><h3>Weddings</h3><p data-fil="Paghahanda, seremonya, reception. Candid + formal. Cinematic highlight film.">Prep, ceremony, reception. Candid + formal. Cinematic highlight film.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Debut"><span class="n">iii.</span><h3>Debuts &amp; Birthdays</h3><p data-fil="18 roses, 18 candles, grand entrance — lahat kuha.">18 roses, 18 candles, the grand entrance — all captured.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Corporate"><span class="n">iv.</span><h3>Corporate Events</h3><p data-fil="Launch, conference, year-end party. Mabilis na turnaround para sa PR.">Launches, conferences, year-end parties. Fast turnaround for PR.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Concert"><span class="n">v.</span><h3>Concerts &amp; Shows</h3><p data-fil="Sanay sa madilim na stage. Multi-cam na live recording.">Low-light stage specialists. Multi-cam live recording.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Prenup"><span class="n">vi.</span><h3>Prenup &amp; Portraits</h3><p data-fil="Location shoot, styled session, save-the-date na video.">Location shoots, styled sessions, save-the-date films.</p><span class="go">→</span></a>
     </div>
   </div>
 </section>
@@ -573,6 +614,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
     <div class="book-wrap">
       <div>
+        <div class="my-bookings" id="myBookings" hidden></div>
         <div class="steps" id="steps">
           <div class="on"><b>01</b>Event</div><div><b>02</b>Package</div><div><b>03</b>Details</div><div><b>04</b>Payment</div>
         </div>
@@ -587,6 +629,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
             <button class="opt" data-v="Corporate"><span class="ic">▦</span><b>Corporate</b><small>Launch, conference</small></button>
             <button class="opt" data-v="Concert"><span class="ic">♫</span><b>Concert</b><small>Shows &amp; gigs</small></button>
             <button class="opt" data-v="Prenup"><span class="ic">◈</span><b>Prenup</b><small>Portrait session</small></button>
+            <button class="opt" data-v="Fiesta"><span class="ic">✝</span><b>Fiesta</b><small>Procession · Holy Week</small></button>
           </div>
           <div class="row2" style="margin-top:28px">
             <div class="field"><label for="date">Event Date</label><input type="date" id="date"></div>
@@ -685,6 +728,25 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" style="border-top:1px solid var(--line)">
+  <div class="wrap faq-wrap">
+    <div class="sec-head rv" style="display:block">
+      <span class="eyebrow">(08) — FAQ</span>
+      <h2 class="title" data-fil="Mga <em>tanong</em>">Good to <em>know</em></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary data-fil="Paano ko ma-se-secure ang petsa?">How do I secure my date?</summary><p data-fil="Mag-book dito at magbayad ng 30% downpayment via GCash, Maya o bank transfer. Kapag na-verify na namin ang bayad (karaniwan sa loob ng 24 oras), kumpirmado na ang petsa mo.">Book here and pay a 30% downpayment via GCash, Maya or bank transfer. Once we verify the payment (usually within 24 hours), your date is confirmed.</p></details>
+      <details><summary data-fil="Kailan babayaran ang balance?">When is the balance due?</summary><p data-fil="7 araw bago ang event. Puwede rin mag-full payment agad sa booking.">7 days before the event. You can also pay in full when you book.</p></details>
+      <details><summary data-fil="Nare-refund ba ang downpayment?">Is the downpayment refundable?</summary><p data-fil="Hindi nare-refund ang downpayment, pero puwedeng ilipat sa ibang petsa nang isang beses kung available pa kami — sabihan lang kami 30 araw bago ang event.">The downpayment is non-refundable, but it can be moved to another date once if we're available — just tell us at least 30 days before the event.</p></details>
+      <details><summary data-fil="Gaano katagal bago makuha ang photos at video?">How long until I get my photos and video?</summary><p data-fil="Sneak peek sa loob ng 3 araw. Buong edited gallery sa loob ng 14 araw, at highlight film sa loob ng 30 araw. Same-Day Edit ay ipapalabas mismo sa event.">A sneak peek within 3 days. The full edited gallery within 14 days, and the highlight film within 30 days. Same-Day Edit videos are shown at the event itself.</p></details>
+      <details><summary data-fil="Kumukuha ba kayo ng event sa labas ng lugar ninyo?">Do you cover events outside your area?</summary><p data-fil="Oo, kahit saan sa Pilipinas. May dagdag na bayad para sa biyahe at tutuluyan kapag malayo — sasabihin namin bago mag-book.">Yes, anywhere in the Philippines. Travel and accommodation are added for out-of-town events — we'll tell you the amount before you book.</p></details>
+      <details><summary data-fil="Nag-co-cover ba kayo ng pista at Semana Santa?">Do you cover fiestas and Holy Week?</summary><p data-fil="Oo — ito ang specialty namin. Prusisyon, parada, Salubong, Viernes Santo, at iba pang pista ng parokya at bayan. Tingnan ang Portfolio.">Yes — it's our specialty. Processions, parades, Salubong, Viernes Santo and other parish and town fiestas. See the Portfolio.</p></details>
+      <details><summary data-fil="Makukuha ko ba ang raw files?">Can I get the raw files?</summary><p data-fil="Edited na high-resolution photos ang kasama sa lahat ng package. Puwedeng i-request ang raw files bilang add-on.">Every package includes edited, high-resolution photos. Raw files can be requested as an add-on.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta-band" style="border-top:1px solid var(--line)">
   <div class="wrap rv">
@@ -700,7 +762,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
       <div><a href="#home" class="logo" style="margin-bottom:16px"><span class="mark"></span>HIGANTENG LENTE</a><p>Event photography &amp; cinematic films. Based in the Philippines, available nationwide.</p></div>
       <div><h5>Studio</h5><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a></div>
       <div><h5>Contact</h5><p>hello@higantenglente.ph</p><p>+63 917 000 0000</p><p>Mon–Sat · 9AM–7PM</p></div>
-      <div><h5>Follow</h5><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
+      <div><h5>Follow</h5><a href="https://www.facebook.com/Higanteng.Lente.prod/" target="_blank" rel="noopener">Facebook</a><a href="https://m.me/Higanteng.Lente.prod" target="_blank" rel="noopener">Messenger</a><a href="#faq">FAQ</a><button class="share-btn" id="shareSite" data-fil="↗ I-share ang site">↗ Share this site</button></div>
     </div>
     <div class="giant">HIGANTENG</div>
     <div class="foot-bottom"><span>© 2026 Higanteng Lente Productions</span><span>Shot in black &amp; white. Lived in color.</span></div>
@@ -723,12 +785,16 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   </div>
 </div>
 <span class="net-pill" id="netStatus" hidden>● Offline</span>
+<a class="fab" id="fabMsgr" href="https://m.me/Higanteng.Lente.prod" target="_blank" rel="noopener" aria-label="Message us on Messenger">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78c.02.57.6.94 1.12.71l1.99-.88c.17-.07.36-.09.53-.04.91.25 1.88.39 2.9.39 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46-2.94 4.66c-.47.74-1.47.93-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66c.47-.74 1.47-.93 2.17-.4l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.18.69.63z"/></svg>
+</a>
 
 <div class="lb" id="lb">
   <button class="x" id="lbX">Close ✕</button>
   <button class="pv" id="lbP">← Prev</button>
   <img id="lbImg" alt="">
   <button class="nx" id="lbN">Next →</button>
+  <span class="lb-count" id="lbCount"></span>
   <p class="lb-cap" id="lbCap"></p>
 </div>
 
@@ -800,12 +866,22 @@ let lbI=0;
 const visible=()=>$$('.item:not(.hide)');
 const showLb=i=>{const v=visible();lbI=(i+v.length)%v.length;const it=v[lbI],w=works[it.dataset.i];
   $('#lbImg').src=w[3].replace('img/','img/full/'); // original na laki (2048px) sa full view
-  $('#lbCap').textContent=w[1]+' — '+w[2];$('#lb').classList.add('open')};
+  $('#lbImg').alt=w[1];
+  $('#lbCap').textContent=w[1]+' — '+w[2];$('#lbCount').textContent=`${lbI+1} / ${v.length}`;
+  $('#lb').classList.add('open');document.body.style.overflow='hidden';
+  const nx=v[(lbI+1)%v.length];if(nx){const pre=new Image();pre.src=works[nx.dataset.i][3].replace('img/','img/full/')}}; // preload next
+const closeLb=()=>{$('#lb').classList.remove('open');document.body.style.overflow=''};
 grid.onclick=e=>{const it=e.target.closest('.item');if(it)showLb(visible().indexOf(it))};
-$('#lbX').onclick=()=>$('#lb').classList.remove('open');
+$('#lbX').onclick=closeLb;
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
 $('#lbP').onclick=()=>showLb(lbI-1);$('#lbN').onclick=()=>showLb(lbI+1);
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;
-  if(e.key==='Escape')$('#lb').classList.remove('open');if(e.key==='ArrowLeft')showLb(lbI-1);if(e.key==='ArrowRight')showLb(lbI+1)});
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')showLb(lbI-1);if(e.key==='ArrowRight')showLb(lbI+1)});
+// swipe sa phone: kaliwa/kanan = next/prev, pababa = close
+let sx=0,sy=0;
+$('#lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('#lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))showLb(lbI+(dx<0?1:-1));else if(dy>90&&Math.abs(dy)>Math.abs(dx))closeLb()},{passive:true});
 $('#reelBtn').onclick=()=>toast(t('Showreel coming soon.','Malapit na ang showreel.')); // TODO: palitan ng YouTube/Vimeo link
 
 /* reveal + counters */
@@ -831,7 +907,8 @@ $$('#dots button').forEach((d,i)=>d.onclick=()=>setQ(i));setQ(0);setInterval(()=
 const STUDIO={
   email:'hello@higantenglente.ph',
   sms:'+639170000000',             // mobile number para sa SMS
-  messenger:'higantenglente',      // Facebook Page username → m.me/higantenglente
+  messenger:'Higanteng.Lente.prod', // Facebook Page username → m.me/Higanteng.Lente.prod
+  facebook:'https://www.facebook.com/Higanteng.Lente.prod/',
   accounts:[                       // qr: path ng QR image (hal. 'img/gcash-qr.png'), '' kung wala
     {id:'gcash',label:'GCash',type:'E-wallet',app:'GCash',name:'Higanteng Lente Productions',number:'0917 000 0000',qr:''},
     {id:'maya',label:'Maya',type:'E-wallet',app:'Maya',name:'Higanteng Lente Productions',number:'0917 000 0000',qr:''},
@@ -941,17 +1018,47 @@ $('#payBtn').onclick=()=>{
     `Guests: ${$('#guests').value}`,
     `Notes: ${$('#notes').value.trim()||'-'}`,
   ].join('\n');
-  const enc=encodeURIComponent(bookingText),subj=encodeURIComponent(`Booking ${ref} — ${S.ev} ${S.date}`);
+  const subj=`Booking ${ref} — ${S.ev} ${S.date}`;
   $('#refNo').textContent=ref;
   $('#doneMsg').textContent=`${peso(amountDue())} via ${a.label} · ${PK[S.pk][0]} · ${S.ev} — ${fmtDate(S.date)}`;
-  $('#sendMsgr').href=`https://m.me/${encodeURIComponent(STUDIO.messenger)}?text=${enc}`;
-  $('#sendEmail').href=`mailto:${STUDIO.email}?subject=${subj}&body=${enc}`;
-  $('#sendSms').href=`sms:${STUDIO.sms}?&body=${enc}`;
+  setSendLinks(bookingText,subj);
+  saveBooking({ref,ev:S.ev,date:S.date,pkg:PK[S.pk][0],amount:amountDue(),method:a.label,text:bookingText,subj,at:Date.now()});
   go(5);
 };
+function setSendLinks(text,subj){
+  const enc=encodeURIComponent(text);
+  $('#sendMsgr').href=`https://m.me/${encodeURIComponent(STUDIO.messenger)}?text=${enc}`;
+  $('#sendEmail').href=`mailto:${STUDIO.email}?subject=${encodeURIComponent(subj)}&body=${enc}`;
+  $('#sendSms').href=`sms:${STUDIO.sms}?&body=${enc}`;
+}
 $('#sendMsgr').addEventListener('click',()=>copyText(bookingText)); // Messenger can drop prefilled text, so copy it too
 $('#copyBooking').onclick=()=>copyText(bookingText);
 $('#again').onclick=()=>{location.hash='book';location.reload()};
+
+/* My Bookings — naka-save lang sa device ng customer (para hindi mawala ang reference) */
+const loadBookings=()=>{try{return JSON.parse(localStorage.getItem('hl-bookings')||'[]')}catch{return[]}};
+const storeBookings=L=>{try{localStorage.setItem('hl-bookings',JSON.stringify(L.slice(0,10)))}catch{}};
+function saveBooking(b){storeBookings([b,...loadBookings().filter(x=>x.ref!==b.ref)]);renderBookings()}
+function renderBookings(){
+  const L=loadBookings(),box=$('#myBookings');box.hidden=!L.length;if(!L.length)return;
+  box.innerHTML=`<h4>${t('Your bookings on this device','Mga booking mo sa device na ito')}</h4>`+L.map(b=>`<div class="mb-row">
+    <div><b>${esc(b.ref)}</b><span class="mb-meta">${esc(b.ev)} — ${esc(fmtDate(b.date))} · ${esc(b.pkg)} · ${peso(b.amount)} via ${esc(b.method)}</span></div>
+    <div class="mb-acts"><button data-mb-send="${esc(b.ref)}">${t('Resend','I-send ulit')}</button><button data-mb-del="${esc(b.ref)}">${t('Remove','Tanggalin')}</button></div></div>`).join('');
+}
+$('#myBookings').addEventListener('click',e=>{
+  const s=e.target.closest('[data-mb-send]'),d=e.target.closest('[data-mb-del]');
+  if(s){const b=loadBookings().find(x=>x.ref===s.dataset.mbSend);if(!b)return;
+    bookingText=b.text;setSendLinks(b.text,b.subj);$('#refNo').textContent=b.ref;
+    $('#doneMsg').textContent=`${peso(b.amount)} via ${b.method} · ${b.pkg} · ${b.ev} — ${fmtDate(b.date)}`;go(5)}
+  if(d&&confirm(t('Remove this booking from this device? (It is not cancelled.)','Tanggalin ang booking na ito sa device? (Hindi ito kina-cancel.)'))){storeBookings(loadBookings().filter(x=>x.ref!==d.dataset.mbDel));renderBookings()}
+});
+renderBookings();langHooks.push(renderBookings);
+
+/* Share */
+$('#shareSite').onclick=async()=>{
+  const data={title:'Higanteng Lente — Photo & Film Studio',text:t('Event photography & cinematic films','Event photography at cinematic films'),url:location.origin+location.pathname};
+  if(navigator.share){try{await navigator.share(data)}catch{}}else copyText(data.url);
+};
 langHooks.push(()=>{if(S.step===4)payDetail()});
 render();
 
