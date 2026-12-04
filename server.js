@@ -137,12 +137,30 @@ function verifySignature(raw, header) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+const WEEK = 'public, max-age=604800';
+const STATIC = {
+  '/sw.js': ['sw.js', 'application/javascript; charset=utf-8', 'no-cache'],
+  '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json', 'no-cache'],
+  '/icons/icon-192.png': ['icons/icon-192.png', 'image/png', WEEK],
+  '/icons/icon-512.png': ['icons/icon-512.png', 'image/png', WEEK],
+  '/icons/icon-maskable-512.png': ['icons/icon-maskable-512.png', 'image/png', WEEK],
+  '/icons/apple-touch-icon.png': ['icons/apple-touch-icon.png', 'image/png', WEEK],
+  '/apple-touch-icon.png': ['icons/apple-touch-icon.png', 'image/png', WEEK],
+  '/favicon.ico': ['icons/icon-192.png', 'image/png', WEEK],
+};
+
 // ---- routes ----
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, BASE_URL);
   try {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
-      return send(res, 200, fs.readFileSync(path.join(ROOT, 'index.html')));
+      return send(res, 200, fs.readFileSync(path.join(ROOT, 'index.html')), { 'Cache-Control': 'no-cache' });
+    }
+
+    // PWA files (whitelist lang — walang ibang file na mabubuksan mula sa server folder)
+    if (req.method === 'GET' && STATIC[url.pathname]) {
+      const [file, type, cache] = STATIC[url.pathname];
+      return send(res, 200, fs.readFileSync(path.join(ROOT, file)), { 'Content-Type': type, 'Cache-Control': cache });
     }
 
     if (req.method === 'POST' && url.pathname === '/api/checkout') {
