@@ -311,9 +311,29 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 .install-bar small{color:var(--mute);font-size:.76rem;display:block;line-height:1.35}
 .install-bar .btn{padding:12px 16px;font-size:.66rem;letter-spacing:.16em;flex-shrink:0}
 .install-bar .close{color:var(--mute);font-size:1.1rem;padding:4px 6px;flex-shrink:0}
-.nav-install{display:none;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);margin-right:18px}
-.nav-install.show{display:inline-flex}
-.nav-install svg{width:16px;height:16px}
+.nav-install{align-items:center;gap:8px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-right:18px;border:1px solid var(--line);padding:9px 12px;transition:border-color .3s,background .3s,color .3s}
+.nav-install:hover{border-color:var(--white);background:var(--white);color:var(--black)}
+.nav-install[hidden],.menu-install[hidden]{display:none!important}
+.nav-install:not([hidden]){display:inline-flex}
+.nav-install .ib-phone{display:none}
+.mobile-menu .menu-install{font-family:var(--sans);font-size:1rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--white);padding:16px 20px;margin-top:18px;text-align:center}
+.ios-sheet ol li span{flex:1}
+.ios-sheet .meta{font-size:.82rem;color:#555;margin:-8px 0 18px}
+.ios-sheet .acts{display:flex;gap:10px}
+.ios-sheet .acts .btn{flex:1}
+.ios-sheet .acts .btn.solid{background:#000;color:#fff}
+.ios-sheet .acts .btn.solid::before{background:#fff}.ios-sheet .acts .btn.solid:hover{color:#000}
+/* offline pill + update popup */
+.net-pill{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:160;background:var(--white);color:var(--black);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;font-weight:700}
+.net-pill[hidden]{display:none}
+.upd-pop{position:fixed;left:16px;right:16px;bottom:16px;z-index:260;max-width:460px;margin-inline:auto;background:var(--white);color:var(--black);padding:18px;display:grid;gap:14px;animation:up .45s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.upd-pop b{display:block;font-size:.95rem}
+.upd-pop span{font-size:.82rem;color:#555}
+.upd-pop .acts{display:flex;gap:10px}
+.upd-pop .btn{flex:1;justify-content:center;padding:12px 10px;border-color:#000;color:#000;letter-spacing:.1em;white-space:nowrap}
+.nav-install,.logo{white-space:nowrap}
+.upd-pop .btn::before{background:#000}.upd-pop .btn:hover{color:#fff}
+.upd-pop .btn.solid{background:#000;color:#fff}.upd-pop .btn.solid::before{background:#fff}.upd-pop .btn.solid:hover{color:#000}
 .ios-sheet{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
 .ios-sheet.open{display:flex;animation:fade .3s}
 .ios-sheet .card{background:var(--white);color:var(--black);width:100%;max-width:460px;padding:28px 24px 34px;animation:up .45s var(--ease)}
@@ -328,6 +348,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
 @media (max-width:980px){
   .links,.nav-cta{display:none}.burger{display:block}
+  .nav-install{margin-right:14px;padding:8px 10px;font-size:.62rem;letter-spacing:.1em}
+  .nav-install .ib-desk{display:none}.nav-install .ib-phone{display:inline}
   .about-grid,.book-wrap{grid-template-columns:1fr}
   .pk-grid{grid-template-columns:1fr}
   .team-grid{grid-template-columns:repeat(2,1fr)}
@@ -337,6 +359,9 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   .pay-methods{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
+  .logo{font-size:.82rem;letter-spacing:.02em;gap:8px}
+  .logo .mark{width:26px;height:26px}.logo .mark::after{width:9px;height:9px}
+  .nav-install{margin-right:12px;padding:7px 8px;font-size:.58rem;letter-spacing:.06em}
   .hero-foot{grid-template-columns:1fr}
   .opt-grid{grid-template-columns:1fr 1fr}
   .row2{grid-template-columns:1fr;gap:0}
@@ -358,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
       <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a>
     </div>
     <div style="display:flex;align-items:center">
-      <button class="nav-install" id="navInstall" aria-label="I-install ang app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>App</button>
+      <button class="nav-install" id="navInstall" aria-label="I-install ang app"><span class="ib-desk">⬇ Install</span><span class="ib-phone">📲 Add to Home</span></button>
       <a href="#book" class="btn nav-cta">Book Now</a>
     </div>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
@@ -366,6 +391,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </nav>
 <div class="mobile-menu" id="mmenu">
   <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a><a href="#book">Book Now</a>
+  <a href="#" id="menuInstall" class="menu-install">📲 Add to Home</a>
 </div>
 
 <!-- HERO -->
@@ -663,17 +689,15 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   <button class="btn solid" id="installBtn">Add</button>
   <button class="close" id="installClose" aria-label="Isara">✕</button>
 </div>
-<div class="ios-sheet" id="iosSheet">
+<div class="ios-sheet" id="a2hsSheet" role="dialog" aria-label="Add to Home screen">
   <div class="card">
-    <h4>Idagdag sa Home Screen</h4>
-    <ol>
-      <li><span>I-tap ang <b>Share</b> <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0L8 7m4-4l4 4M6 11H5a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/></svg> sa ibaba ng Safari</span></li>
-      <li><span>Piliin ang <b>Add to Home Screen</b></span></li>
-      <li><span>I-tap ang <b>Add</b> sa kanang itaas</span></li>
-    </ol>
-    <button class="btn" id="iosClose">Sige, gets ko</button>
+    <h4>📲 I-add ang Higanteng Lente sa Home screen</h4>
+    <ol id="a2hsSteps"></ol>
+    <p class="meta">Tapos buksan ang Higanteng Lente sa icon nito — parang app, full screen.</p>
+    <div class="acts"><button class="btn solid" id="a2hsOk">Sige</button></div>
   </div>
 </div>
+<span class="net-pill" id="netStatus" hidden>● Offline</span>
 
 <div class="lb" id="lb">
   <button class="x" id="lbX">Close ✕</button>
@@ -829,45 +853,95 @@ $('#payBtn').onclick=async()=>{
 $('#again').onclick=()=>{location.href=location.pathname+'#book';location.reload()};
 render();
 
-/* ===== PWA: service worker + Add to Home Screen ===== */
-if('serviceWorker' in navigator && location.protocol!=='file:'){
-  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-}
+/* ===== Web app (PWA): install, offline, updates — same flow as CivilHub ===== */
 (()=>{
-  const bar=$('#installBar'),navBtn=$('#navInstall');
+  const bar=$('#installBar'),navBtn=$('#navInstall'),menuBtn=$('#menuInstall'),sheet=$('#a2hsSheet');
   const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
-  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  const ua=navigator.userAgent;
-  const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const isSafari=isIOS&&/safari/i.test(ua)&&!/crios|fxios|edgios|gsa/i.test(ua);
+  const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   const snoozed=()=>Date.now()<+(store('hl-install-snooze')||0);
-  let deferred=null;
-  if(standalone)return; // naka-install na
-
-  const showBar=()=>{if(!snoozed())setTimeout(()=>bar.classList.add('show'),2500)};
-  const enable=()=>{navBtn.classList.add('show');showBar()};
-
-  // Android / Chrome / Edge / Samsung Internet: totoong one-tap install
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;enable()});
-  // iPhone/iPad Safari: walang auto-install ang Apple, kaya ipapakita ang steps
-  if(isSafari)enable();
-
-  async function install(){
-    if(deferred){
-      deferred.prompt();
-      const {outcome}=await deferred.userChoice;
-      deferred=null;
-      if(outcome==='accepted'){bar.classList.remove('show');navBtn.classList.remove('show')}
-    }else if(isIOS){
-      $('#iosSheet').classList.add('open');
-    }else{
-      toast('Buksan ang browser menu (⋮) at piliin ang “Install app” o “Add to Home screen”.');
-    }
+  // Sa phone: laging may "📲 Add to Home" (hanggang ma-install). Sa laptop: lalabas lang kapag may install prompt ang browser.
+  const phoneMQ=matchMedia('(max-width: 980px)');
+  let installEvent=null,a2hsDone=false;
+  const canShow=()=>!a2hsDone&&!isStandalone()&&!!(installEvent||phoneMQ.matches);
+  function syncInstallBtn(){
+    const show=canShow();
+    navBtn.hidden=!show;menuBtn.hidden=!show;
+    if(!show)bar.classList.remove('show');
   }
-  $('#installBtn').onclick=install;navBtn.onclick=install;
-  $('#installClose').onclick=()=>{bar.classList.remove('show');store('hl-install-snooze',Date.now()+3*864e5)}; // balik after 3 araw
-  $('#iosClose').onclick=$('#iosSheet').onclick=e=>{if(e.target===e.currentTarget||e.currentTarget.id==='iosClose')$('#iosSheet').classList.remove('open')};
-  addEventListener('appinstalled',()=>{bar.classList.remove('show');navBtn.classList.remove('show');toast('Na-install na! Makikita mo na sa home screen mo.')});
+  phoneMQ.addEventListener?phoneMQ.addEventListener('change',syncInstallBtn):phoneMQ.addListener(syncInstallBtn);
+  syncInstallBtn();
+  if(canShow()&&!snoozed())setTimeout(()=>{if(canShow())bar.classList.add('show')},2500);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;syncInstallBtn();
+    if(!snoozed())setTimeout(()=>{if(canShow())bar.classList.add('show')},2500)});
+
+  // Steps depende sa browser (walang install button ang Apple, kaya iPhone = steps)
+  function a2hsSteps(){
+    const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+    const opera=/OPR\/|OPX\/|OPT\/|Opera/.test(ua),samsung=/SamsungBrowser/.test(ua),firefox=/Firefox|FxiOS/.test(ua);
+    const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//.test(ua);
+    if(inApp)return['Nasa loob ka ng Facebook / Messenger. Pindutin ang <b>⋯</b> → <b>Open in browser</b> muna.','Tapos pindutin ulit ang <b>📲 Add to Home</b>.'];
+    if(ios)return['Pindutin ang <b>Share</b> (□↑) sa ibaba ng Safari.','Mag-scroll pababa at pindutin ang <b>Add to Home Screen</b> → <b>Add</b>.','Gamitin ang Safari — baka wala ang option na ito sa ibang browser sa iPhone.'];
+    if(opera)return['Pindutin ang <b>menu</b> ng Opera (☰ sa ibaba, o ⋮ sa itaas).','Pindutin ang <b>Add to…</b> → <b>Home screen</b> → <b>Add</b>.','Wala? Buksan ang page na ito sa <b>Chrome</b> at pindutin ang <b>📲 Add to Home</b>.'];
+    if(samsung)return['Pindutin ang <b>☰</b> menu sa kanang ibaba.','Pindutin ang <b>Add page to</b> → <b>Home screen</b> → <b>Add</b>.'];
+    if(firefox)return['Pindutin ang <b>⋮</b> menu.','Pindutin ang <b>Install</b> o <b>Add to Home screen</b>.'];
+    return['Pindutin ang <b>⋮</b> menu sa kanang itaas ng Chrome.','Pindutin ang <b>Add to Home screen</b> o <b>Install app</b> → <b>Install</b>.'];
+  }
+  const closeSheet=()=>sheet.classList.remove('open');
+  function showA2hsSheet(){$('#a2hsSteps').innerHTML=a2hsSteps().map(s=>`<li><span>${s}</span></li>`).join('');sheet.classList.add('open')}
+  sheet.onclick=e=>{if(e.target===sheet)closeSheet()};$('#a2hsOk').onclick=closeSheet;
+
+  async function install(e){
+    e&&e.preventDefault();
+    $('#burger').classList.remove('open');$('#mmenu').classList.remove('open');
+    if(installEvent){                       // Android Chrome / Edge / desktop: one-tap install
+      installEvent.prompt();
+      await installEvent.userChoice;
+      installEvent=null;syncInstallBtn();return;
+    }
+    // Walang install prompt ang browser na ito. Sa Android, buksan agad sa Chrome (one-tap install doon).
+    const ua=navigator.userAgent,android=/android/i.test(ua),chrome=/Chrome\//.test(ua)&&!/OPR\/|OPX\/|OPT\/|SamsungBrowser|EdgA|FBAN|FBAV|Instagram|; wv\)/.test(ua);
+    if(android&&!chrome){
+      const page=location.href.split('#')[0].replace(/^https?:\/\//,'');
+      toast('Binubuksan ang Chrome… pindutin doon ang “📲 Add to Home” para ma-install.');
+      location.href='intent://'+page+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+      return;
+    }
+    showA2hsSheet();                        // iPhone/iPad o laptop na walang prompt: ipakita ang steps
+  }
+  navBtn.onclick=install;menuBtn.onclick=install;$('#installBtn').onclick=install;
+  $('#installClose').onclick=()=>{bar.classList.remove('show');store('hl-install-snooze',Date.now()+3*864e5)}; // babalik after 3 araw
+  addEventListener('appinstalled',()=>{a2hsDone=true;syncInstallBtn();toast('✔ Na-install na ang Higanteng Lente! Buksan sa home screen.')});
+
+  // Online / offline
+  const drawNet=()=>{$('#netStatus').hidden=navigator.onLine};
+  addEventListener('online',()=>{drawNet();toast('✔ May internet na ulit')});
+  addEventListener('offline',()=>{drawNet();toast('Offline ka — makikita mo pa rin ang site, pero kailangan ng internet sa booking.')});
+  drawNet();
+
+  // Service worker + update popup (bagong version → "I-update ngayon / Mamaya")
+  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+  let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+  const showUpdatePopup=worker=>{
+    if($('#updPop'))return;
+    const pop=document.createElement('div');
+    pop.id='updPop';pop.className='upd-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-live','polite');
+    pop.innerHTML=`<div><b>⬆️ May bagong update ang Higanteng Lente</b><span>Bagong portfolio at mga ayos. Isang tap lang.</span></div>
+      <div class="acts"><button class="btn solid" id="updNow">I-update ngayon</button><button class="btn" id="updLater">Mamaya</button></div>`;
+    document.body.appendChild(pop);
+    $('#installBar').classList.remove('show'); // isang popup lang sa ibaba
+    $('#updNow').onclick=()=>{$('#updNow').disabled=true;$('#updNow').textContent='Ina-update…';worker.postMessage('skipWaiting')};
+    $('#updLater').onclick=()=>pop.remove();
+  };
+  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(reg=>{
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpdatePopup(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const nw=reg.installing;
+      nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdatePopup(nw)})});
+    // Hanapin ang bagong version tuwing bubuksan ulit ang app at bawat 30 minuto
+    const check=()=>reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+    setInterval(check,30*60*1000);
+  }).catch(()=>{}));
 })();
 </script>
 </body>

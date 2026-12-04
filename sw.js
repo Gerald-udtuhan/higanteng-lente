@@ -1,9 +1,15 @@
 // Higanteng Lente service worker — offline shell + installability
-const VERSION = 'hl-v1';
+// Palitan ang VERSION tuwing may bagong update → lalabas ang "I-update ngayon" popup sa users
+const VERSION = 'hl-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Hindi agad papalit: hihintayin ang "I-update ngayon" ng user (message 'skipWaiting')
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
+});
+
+self.addEventListener('message', e => {
+  if (e.data === 'skipWaiting') self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
