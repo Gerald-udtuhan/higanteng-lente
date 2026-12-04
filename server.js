@@ -84,7 +84,7 @@ function validate(b) {
   if (!EVENTS.includes(event)) return { error: 'Invalid event type.' };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: 'Invalid date.' };
   const min = new Date(); min.setHours(0, 0, 0, 0); min.setDate(min.getDate() + MIN_DAYS_AHEAD);
-  if (new Date(date + 'T00:00:00') < min) return { error: `Kailangan ng ${MIN_DAYS_AHEAD} araw na advance booking.` };
+  if (new Date(date + 'T00:00:00') < min) return { error: `Bookings need at least ${MIN_DAYS_AHEAD} days notice.` };
   if (!PACKAGES[pk]) return { error: 'Invalid package.' };
   if (addons.some(a => !ADDONS[a])) return { error: 'Invalid add-on.' };
   if (!name) return { error: 'Name is required.' };
@@ -230,7 +230,7 @@ const server = http.createServer(async (req, res) => {
     send(res, 404, { error: 'Not found' });
   } catch (e) {
     console.error(e);
-    send(res, 502, { error: 'Hindi ma-process ang payment ngayon. Subukan ulit mamaya.' });
+    send(res, 502, { error: 'We could not process the payment right now. Please try again later.' });
   }
 });
 

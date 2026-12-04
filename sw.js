@@ -1,6 +1,6 @@
 // Higanteng Lente service worker — offline shell + installability
 // Palitan ang VERSION tuwing may bagong update → lalabas ang "I-update ngayon" popup sa users
-const VERSION = 'hl-v2';
+const VERSION = 'hl-v3';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -316,6 +316,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 .nav-install[hidden],.menu-install[hidden]{display:none!important}
 .nav-install:not([hidden]){display:inline-flex}
 .nav-install .ib-phone{display:none}
+.lang-btn{font-size:.68rem;letter-spacing:.14em;color:var(--mute);margin-right:18px;padding:9px 4px;white-space:nowrap}
+.lang-btn b{color:var(--white);font-weight:700}
+.lang-btn:hover{color:var(--silver)}
+.mobile-menu .menu-lang{display:none;font-size:.95rem;margin-top:10px;align-self:center}
 .mobile-menu .menu-install{font-family:var(--sans);font-size:1rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--white);padding:16px 20px;margin-top:18px;text-align:center}
 .ios-sheet ol li span{flex:1}
 .ios-sheet .meta{font-size:.82rem;color:#555;margin:-8px 0 18px}
@@ -350,6 +354,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   .links,.nav-cta{display:none}.burger{display:block}
   .nav-install{margin-right:14px;padding:8px 10px;font-size:.62rem;letter-spacing:.1em}
   .nav-install .ib-desk{display:none}.nav-install .ib-phone{display:inline}
+  nav.top .lang-btn{display:none}.mobile-menu .menu-lang{display:block}
   .about-grid,.book-wrap{grid-template-columns:1fr}
   .pk-grid{grid-template-columns:1fr}
   .team-grid{grid-template-columns:repeat(2,1fr)}
@@ -383,7 +388,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
       <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a>
     </div>
     <div style="display:flex;align-items:center">
-      <button class="nav-install" id="navInstall" aria-label="I-install ang app"><span class="ib-desk">⬇ Install</span><span class="ib-phone">📲 Add to Home</span></button>
+      <button class="lang-btn" id="langBtn" title="Language / Wika"><b>EN</b> | FIL</button>
+      <button class="nav-install" id="navInstall" aria-label="Install the app"><span class="ib-desk">⬇ Install</span><span class="ib-phone">📲 Add to Home</span></button>
       <a href="#book" class="btn nav-cta">Book Now</a>
     </div>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
@@ -392,6 +398,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 <div class="mobile-menu" id="mmenu">
   <a href="#about">Studio</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a href="#team">Team</a><a href="#book">Book Now</a>
   <a href="#" id="menuInstall" class="menu-install">📲 Add to Home</a>
+  <button class="lang-btn menu-lang" id="menuLang" title="Language / Wika"><b>EN</b> | FIL</button>
 </div>
 
 <!-- HERO -->
@@ -405,7 +412,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
     </div>
     <h1><span class="line"><span>Higanteng</span></span><span class="line l2"><span>Lente</span></span></h1>
     <div class="hero-foot">
-      <p>Malalaking sandali, mas malaking kwento. We cover weddings, debuts, concerts and corporate events — captured in stills and cinematic film.</p>
+      <p data-fil="Malalaking sandali, mas malaking kwento. Kinukunan namin ang kasal, debut, concert at corporate events — sa litrato at cinematic na video.">Big moments, bigger stories. We cover weddings, debuts, concerts and corporate events — captured in stills and cinematic film.</p>
       <div class="hero-ctas">
         <a href="#book" class="btn solid">Book Your Event <span class="arr">→</span></a>
         <a href="#portfolio" class="btn">View Work</a>
@@ -424,8 +431,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
     <div class="about-img rv"><img src="https://picsum.photos/seed/hl-camera-man/900/1125?grayscale" alt="Photographer at work"><span class="tag">Behind the Lens</span></div>
     <div class="about-txt rv">
       <span class="eyebrow">(01) — The Studio</span>
-      <p class="lead">Hindi lang kami kumukuha ng litrato. Kinukuha namin ang pakiramdam ng araw na iyon.</p>
-      <p>Higanteng Lente is a photo and video production team for events that matter. Mula sa unang luha sa altar hanggang sa huling sayaw — we stay invisible, and we miss nothing. Every gallery is hand-edited, every film is scored and cut like a story.</p>
+      <p class="lead" data-fil="Hindi lang kami kumukuha ng litrato. Kinukuha namin ang pakiramdam ng araw na iyon.">We don't just take pictures. We capture how the day felt.</p>
+      <p data-fil="Ang Higanteng Lente ay photo at video production team para sa mga event na mahalaga. Mula sa unang luha sa altar hanggang sa huling sayaw — hindi mo kami mapapansin, pero wala kaming makakaligtaan. Bawat gallery ay inedit nang isa-isa, at bawat video ay ginagawang parang pelikula.">Higanteng Lente is a photo and video production team for events that matter. From the first tear at the altar to the last dance — we stay invisible, and we miss nothing. Every gallery is hand-edited, every film is scored and cut like a story.</p>
       <div class="stats">
         <div><b data-count="480">0</b><small>Events Covered</small></div>
         <div><b data-count="7">0</b><small>Years</small></div>
@@ -444,7 +451,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
     </div>
     <div class="svc-list">
       <a href="#book" class="svc rv" data-ev="Wedding"><span class="n">i.</span><h3>Weddings</h3><p>Prep, ceremony, reception. Candid + formal. Cinematic highlight film.</p><span class="go">→</span></a>
-      <a href="#book" class="svc rv" data-ev="Debut"><span class="n">ii.</span><h3>Debuts &amp; Birthdays</h3><p>18 roses, 18 candles, grand entrance — lahat kuha.</p><span class="go">→</span></a>
+      <a href="#book" class="svc rv" data-ev="Debut"><span class="n">ii.</span><h3>Debuts &amp; Birthdays</h3><p data-fil="18 roses, 18 candles, grand entrance — lahat kuha.">18 roses, 18 candles, the grand entrance — all captured.</p><span class="go">→</span></a>
       <a href="#book" class="svc rv" data-ev="Corporate"><span class="n">iii.</span><h3>Corporate Events</h3><p>Launches, conferences, year-end parties. Fast turnaround for PR.</p><span class="go">→</span></a>
       <a href="#book" class="svc rv" data-ev="Concert"><span class="n">iv.</span><h3>Concerts &amp; Shows</h3><p>Low-light stage specialists. Multi-cam live recording.</p><span class="go">→</span></a>
       <a href="#book" class="svc rv" data-ev="Prenup"><span class="n">v.</span><h3>Prenup &amp; Portraits</h3><p>Location shoots, styled sessions, save-the-date films.</p><span class="go">→</span></a>
@@ -485,12 +492,12 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">(04) — Packages</span><h2 class="title">Choose your <em>coverage</em></h2></div>
-      <p>Lahat ng package may kasamang online gallery at full-res downloads. 30% downpayment para ma-lock ang date.</p>
+      <p data-fil="Lahat ng package may kasamang online gallery at full-res downloads. 30% downpayment para ma-lock ang date.">Every package includes an online gallery and full-resolution downloads. A 30% downpayment locks in your date.</p>
     </div>
     <div class="pk-grid">
       <div class="pk rv">
         <h3>Essential</h3>
-        <p class="pk-desc">Photo coverage para sa intimate events.</p>
+        <p class="pk-desc" data-fil="Photo coverage para sa intimate events.">Photo coverage for intimate events.</p>
         <div class="price"><sup>₱</sup>18,000</div><small class="per">Starting rate</small>
         <ul class="pk-list"><li>1 Lead Photographer</li><li>6 hours coverage</li><li>300+ edited photos</li><li>Online gallery</li><li>14-day delivery</li></ul>
         <a href="#book" class="btn" data-pk="essential">Select <span class="arr">→</span></a>
@@ -498,14 +505,14 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
       <div class="pk feat rv">
         <span class="badge">Most Booked</span>
         <h3>Signature</h3>
-        <p class="pk-desc">Photo + video. Ang pinaka-kumpletong kwento.</p>
+        <p class="pk-desc" data-fil="Photo + video. Ang pinaka-kumpletong kwento.">Photo + video. The most complete story.</p>
         <div class="price"><sup>₱</sup>35,000</div><small class="per">Starting rate</small>
         <ul class="pk-list"><li>2 Photographers + 1 Videographer</li><li>10 hours coverage</li><li>600+ edited photos</li><li>4–6 min highlight film</li><li>Printed 20-page album</li></ul>
         <a href="#book" class="btn solid" data-pk="signature">Select <span class="arr">→</span></a>
       </div>
       <div class="pk rv">
         <h3>Cinematic</h3>
-        <p class="pk-desc">Full production. Para sa grand events.</p>
+        <p class="pk-desc" data-fil="Full production. Para sa grand events.">Full production for grand events.</p>
         <div class="price"><sup>₱</sup>60,000</div><small class="per">Starting rate</small>
         <ul class="pk-list"><li>Full crew of 5</li><li>Whole-day coverage</li><li>Unlimited edited photos</li><li>Feature film + highlight</li><li>Drone + Same-Day Edit included</li></ul>
         <a href="#book" class="btn" data-pk="cinematic">Select <span class="arr">→</span></a>
@@ -546,7 +553,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">(07) — Reserve a Date</span><h2 class="title">Book &amp; <em>pay online</em></h2></div>
-      <p>Apat na hakbang lang. Mag-downpayment ng 30% via GCash, Maya, card o bank transfer para ma-secure ang petsa mo.</p>
+      <p data-fil="Apat na hakbang lang. Mag-downpayment ng 30% via GCash, Maya, card o QR Ph para ma-secure ang petsa mo.">Four quick steps. Pay a 30% downpayment via GCash, Maya, card or QR Ph to secure your date.</p>
     </div>
 
     <div class="book-wrap">
@@ -557,7 +564,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
         <!-- step 1 -->
         <div class="panel on" data-step="1">
-          <h3>Anong event?</h3>
+          <h3 data-fil="Anong event?">What's the occasion?</h3>
           <div class="opt-grid" id="evOpts">
             <button class="opt" data-v="Wedding"><span class="ic">◯◯</span><b>Wedding</b><small>Ceremony + reception</small></button>
             <button class="opt" data-v="Debut"><span class="ic">✦</span><b>Debut</b><small>18th birthday</small></button>
@@ -576,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
         <!-- step 2 -->
         <div class="panel" data-step="2">
-          <h3>Pumili ng package</h3>
+          <h3 data-fil="Pumili ng package">Choose a package</h3>
           <div class="opt-grid" id="pkOpts">
             <button class="opt" data-v="essential"><b>Essential</b><small>Photo only · ₱18,000</small></button>
             <button class="opt" data-v="signature"><b>Signature</b><small>Photo + Video · ₱35,000</small></button>
@@ -595,7 +602,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 
         <!-- step 3 -->
         <div class="panel" data-step="3">
-          <h3>Iyong detalye</h3>
+          <h3 data-fil="Iyong detalye">Your details</h3>
           <div class="row2">
             <div class="field"><label for="name">Full Name</label><input id="name" autocomplete="name"></div>
             <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
@@ -604,7 +611,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
             <div class="field"><label for="phone">Mobile Number</label><input id="phone" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel"></div>
             <div class="field"><label for="guests">Estimated Guests</label><select id="guests"><option>Below 50</option><option selected>50 – 150</option><option>150 – 300</option><option>300+</option></select></div>
           </div>
-          <div class="field"><label for="notes">Notes / Kwento ng event</label><textarea id="notes" rows="3" placeholder="Theme, schedule, special requests…"></textarea></div>
+          <div class="field"><label for="notes" data-fil="Notes / Kwento ng event">Notes / Tell us about your event</label><textarea id="notes" rows="3" placeholder="Theme, schedule, special requests…" data-fil-ph="Tema, schedule, special requests…"></textarea></div>
           <p class="err" id="e3"></p>
           <div class="nav-btns"><button class="btn" data-prev>← Back</button><button class="btn solid" data-next>Proceed to Payment <span class="arr">→</span></button></div>
         </div>
@@ -612,12 +619,12 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
         <!-- step 4 -->
         <div class="panel" data-step="4">
           <h3>Payment</h3>
-          <p class="eyebrow" style="margin-bottom:12px">Halaga</p>
+          <p class="eyebrow" style="margin-bottom:12px" data-fil="Halaga">Amount</p>
           <div class="pay-amt" id="amtOpts">
             <button class="opt on" data-v="dp"><b>30% Downpayment</b><small id="amtDp"></small></button>
             <button class="opt" data-v="full"><b>Full Payment</b><small id="amtFull"></small></button>
           </div>
-          <p class="eyebrow" style="margin-bottom:12px">Tinatanggap</p>
+          <p class="eyebrow" style="margin-bottom:12px" data-fil="Tinatanggap">We accept</p>
           <div class="pay-methods">
             <div class="opt"><b>GCash</b><small>E-wallet</small></div>
             <div class="opt"><b>Maya</b><small>E-wallet</small></div>
@@ -625,8 +632,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
             <div class="opt"><b>QR Ph</b><small>Any bank app</small></div>
           </div>
           <div class="pay-detail">
-            <p>Ire-redirect ka sa secure checkout page ng <b>PayMongo</b> para pumili ng paraan ng bayad at mag-bayad.</p>
-            <p class="muted" style="margin-top:12px">Hindi dumadaan sa amin ang card o wallet details mo. Babalik ka rito pagkatapos magbayad, at may email receipt ka mula sa PayMongo.</p>
+            <p data-fil="Ire-redirect ka sa secure checkout page ng <b>PayMongo</b> para pumili ng paraan ng bayad at magbayad.">You'll be redirected to <b>PayMongo</b>'s secure checkout page to choose a payment method and pay.</p>
+            <p class="muted" style="margin-top:12px" data-fil="Hindi dumadaan sa amin ang card o wallet details mo. Babalik ka rito pagkatapos magbayad, at may email receipt ka mula sa PayMongo.">Your card and wallet details never pass through us. You'll come back here after paying, and PayMongo will email you a receipt.</p>
           </div>
           <p class="err" id="e4"></p>
           <div class="nav-btns"><button class="btn" data-prev>← Back</button><button class="btn solid" id="payBtn">Pay Now <span class="arr">→</span></button></div>
@@ -636,8 +643,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
         <div class="panel" data-step="5">
           <div class="success">
             <div class="chk">✓</div>
-            <h3 style="margin-bottom:8px">Salamat! Booked na kayo.</h3>
-            <p class="muted" id="doneLead">Payment received. Reference number mo:</p>
+            <h3 style="margin-bottom:8px" data-fil="Salamat! Booked na kayo.">Thank you! You're booked.</h3>
+            <p class="muted" id="doneLead">Payment received. Your reference number:</p>
             <div class="ref" id="refNo"></div>
             <p class="muted" id="doneMsg"></p>
             <div style="margin-top:30px"><button class="btn" id="again">Book another event</button></div>
@@ -683,18 +690,18 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 </footer>
 
 <!-- Add to Home Screen -->
-<div class="install-bar" id="installBar" role="dialog" aria-label="I-install ang app">
+<div class="install-bar" id="installBar" role="dialog" aria-label="Install the app">
   <img src="/icons/icon-192.png" alt="">
-  <div class="t"><b>Higanteng Lente App</b><small>Idagdag sa home screen — mabilis buksan, parang app.</small></div>
+  <div class="t"><b>Higanteng Lente App</b><small data-fil="Idagdag sa home screen — mabilis buksan, parang app.">Add to your home screen — opens fast, just like an app.</small></div>
   <button class="btn solid" id="installBtn">Add</button>
-  <button class="close" id="installClose" aria-label="Isara">✕</button>
+  <button class="close" id="installClose" aria-label="Close">✕</button>
 </div>
 <div class="ios-sheet" id="a2hsSheet" role="dialog" aria-label="Add to Home screen">
   <div class="card">
-    <h4>📲 I-add ang Higanteng Lente sa Home screen</h4>
+    <h4 data-fil="📲 I-add ang Higanteng Lente sa Home screen">📲 Add Higanteng Lente to your Home screen</h4>
     <ol id="a2hsSteps"></ol>
-    <p class="meta">Tapos buksan ang Higanteng Lente sa icon nito — parang app, full screen.</p>
-    <div class="acts"><button class="btn solid" id="a2hsOk">Sige</button></div>
+    <p class="meta" data-fil="Tapos buksan ang Higanteng Lente sa icon nito — parang app, full screen.">Then open Higanteng Lente from its icon — full screen, just like an app.</p>
+    <div class="acts"><button class="btn solid" id="a2hsOk" data-fil="Sige">OK</button></div>
   </div>
 </div>
 <span class="net-pill" id="netStatus" hidden>● Offline</span>
@@ -710,7 +717,20 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px}
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const peso=n=>'₱'+n.toLocaleString('en-PH');
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
+const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)};
+
+/* ===== Language: English (main) · Filipino (secondary) ===== */
+let LANG=(()=>{try{return localStorage.getItem('hl-lang')==='fil'?'fil':'en'}catch{return 'en'}})();
+const t=(en,fil)=>LANG==='fil'?fil:en;
+const langHooks=[];
+function applyLang(){
+  document.documentElement.lang=LANG==='fil'?'fil':'en';
+  $$('[data-fil]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=LANG==='fil'?el.dataset.fil:el.dataset.en});
+  $$('[data-fil-ph]').forEach(el=>{if(el.dataset.enPh===undefined)el.dataset.enPh=el.placeholder;el.placeholder=LANG==='fil'?el.dataset.filPh:el.dataset.enPh});
+  $$('.lang-btn').forEach(b=>b.innerHTML=LANG==='fil'?'EN | <b>FIL</b>':'<b>EN</b> | FIL');
+  langHooks.forEach(f=>f());
+}
+const setLang=l=>{LANG=l;try{localStorage.setItem('hl-lang',l)}catch{};applyLang()};
 
 /* nav */
 addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>40),{passive:true});
@@ -753,7 +773,7 @@ $('#lbX').onclick=()=>$('#lb').classList.remove('open');
 $('#lbP').onclick=()=>showLb(lbI-1);$('#lbN').onclick=()=>showLb(lbI+1);
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;
   if(e.key==='Escape')$('#lb').classList.remove('open');if(e.key==='ArrowLeft')showLb(lbI-1);if(e.key==='ArrowRight')showLb(lbI+1)});
-$('#reelBtn').onclick=()=>toast('Ilagay dito ang YouTube/Vimeo link ng showreel ninyo.');
+$('#reelBtn').onclick=()=>toast(t('Showreel coming soon.','Malapit na ang showreel.')); // TODO: palitan ng YouTube/Vimeo link
 
 /* reveal + counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
@@ -764,12 +784,12 @@ $$('.rv').forEach(el=>io.observe(el));
 
 /* testimonials */
 const qs=[
- ['“Parang pelikula ang wedding video namin. Umiyak ulit kami nung pinanood namin.”','Ana & Miguel — Wedding, Tagaytay'],
- ['“Hindi namin napansin na nandun sila, pero lahat ng moment kuha. Ang galing.”','The Santos Family — Debut'],
- ['“Fast turnaround, sobrang professional. Ready na ang photos for PR kinabukasan.”','Marketing Head — Corporate Launch'],
+ ['“Our wedding film felt like a movie. We cried all over again watching it.”','“Parang pelikula ang wedding video namin. Umiyak ulit kami nung pinanood namin.”','Ana & Miguel — Wedding, Tagaytay'],
+ ['“We barely noticed they were there, yet every moment was captured. Amazing.”','“Hindi namin napansin na nandun sila, pero lahat ng moment kuha. Ang galing.”','The Santos Family — Debut'],
+ ['“Fast turnaround and very professional. Photos were PR-ready the next day.”','“Fast turnaround, sobrang professional. Ready na ang photos for PR kinabukasan.”','Marketing Head — Corporate Launch'],
 ];
 let qi=0;const dots=$('#dots');dots.innerHTML=qs.map((_,i)=>`<button aria-label="Quote ${i+1}"></button>`).join('');
-const setQ=i=>{qi=i;$('#q').style.opacity=0;setTimeout(()=>{$('#q').textContent=qs[i][0];$('#qw').textContent=qs[i][1];$('#q').style.opacity=1},300);
+const setQ=i=>{qi=i;$('#q').style.opacity=0;setTimeout(()=>{$('#q').textContent=t(qs[qi][0],qs[qi][1]);$('#qw').textContent=qs[qi][2];$('#q').style.opacity=1},300);
   $$('#dots button').forEach((d,j)=>d.classList.toggle('on',j===i))};
 $$('#dots button').forEach((d,i)=>d.onclick=()=>setQ(i));setQ(0);setInterval(()=>setQ((qi+1)%qs.length),6000);
 
@@ -777,7 +797,7 @@ $$('#dots button').forEach((d,i)=>d.onclick=()=>setQ(i));setQ(0);setInterval(()=
 const PK={essential:['Essential',18000],signature:['Signature',35000],cinematic:['Cinematic',60000]};
 const AD={drone:['Drone',8000],sde:['Same-Day Edit',12000],album:['Layflat Album',6500],extra:['Extra 2 hrs',5000]};
 const S={step:1,ev:null,date:'',venue:'',pk:null,add:new Set(),amt:'dp'};
-const dIn=$('#date');const t=new Date();t.setDate(t.getDate()+7);dIn.min=t.toISOString().slice(0,10);
+const dIn=$('#date');const minD=new Date();minD.setDate(minD.getDate()+7);dIn.min=minD.toISOString().slice(0,10);
 
 function single(groupSel,key,cb){$$(groupSel+' .opt').forEach(b=>b.onclick=()=>{
   $$(groupSel+' .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[key]=b.dataset.v;cb&&cb();render()})}
@@ -809,10 +829,10 @@ function go(n){
 }
 function validate(n){
   const err=(id,m)=>{$(id).textContent=m;return !m};
-  if(n===1)return err('#e1',!S.ev?'Pumili ng uri ng event.':!S.date?'Pumili ng petsa.':S.date<dIn.min?'Kailangan ng 7 araw na advance booking.':'');
-  if(n===2)return err('#e2',!S.pk?'Pumili ng package.':'');
+  if(n===1)return err('#e1',!S.ev?t('Please choose an event type.','Pumili ng uri ng event.'):!S.date?t('Please pick a date.','Pumili ng petsa.'):S.date<dIn.min?t('Bookings need at least 7 days notice.','Kailangan ng 7 araw na advance booking.'):'');
+  if(n===2)return err('#e2',!S.pk?t('Please choose a package.','Pumili ng package.'):'');
   if(n===3){const nm=$('#name').value.trim(),em=$('#email').value.trim(),ph=$('#phone').value.replace(/\D/g,'');
-    return err('#e3',!nm?'Ilagay ang pangalan mo.':!/^\S+@\S+\.\S+$/.test(em)?'Ilagay ang valid na email.':!/^(09|639)\d{9}$/.test(ph)?'Ilagay ang valid na PH mobile number (09XXXXXXXXX).':'')}
+    return err('#e3',!nm?t('Please enter your name.','Ilagay ang pangalan mo.'):!/^\S+@\S+\.\S+$/.test(em)?t('Please enter a valid email.','Ilagay ang valid na email.'):!/^(09|639)\d{9}$/.test(ph)?t('Please enter a valid PH mobile number (09XXXXXXXXX).','Ilagay ang valid na PH mobile number (09XXXXXXXXX).'):'')}
   return true;
 }
 $$('[data-next]').forEach(b=>b.onclick=()=>{if(validate(S.step))go(S.step+1)});
@@ -820,13 +840,13 @@ $$('[data-prev]').forEach(b=>b.onclick=()=>go(S.step-1));
 
 /* PayMongo checkout — ang server (server.js) ang nagko-compute ng presyo at gumagawa ng checkout session */
 $('#payBtn').onclick=async()=>{
-  const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="loader"></span> Redirecting to PayMongo…';$('#e4').textContent='';
+  const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="loader"></span> '+t('Redirecting to PayMongo…','Papunta sa PayMongo…');$('#e4').textContent='';
   try{
     const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       event:S.ev,date:S.date,venue:S.venue,package:S.pk,addons:[...S.add],amountType:S.amt,
       name:$('#name').value,email:$('#email').value,phone:$('#phone').value,guests:$('#guests').value,notes:$('#notes').value})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.checkout_url)throw new Error(j.error||'Hindi ma-start ang payment.');
+    if(!r.ok||!j.checkout_url)throw new Error(j.error||t('Could not start the payment. Please try again.','Hindi ma-start ang payment. Subukan ulit.'));
     location.href=j.checkout_url;
   }catch(e){$('#e4').textContent=e.message;b.disabled=false;render()}
 };
@@ -834,24 +854,29 @@ $('#payBtn').onclick=async()=>{
 /* pagbalik galing PayMongo */
 (async()=>{
   const p=new URLSearchParams(location.search);
-  if(p.has('cancelled')){toast('Na-cancel ang payment. Pwede mong subukan ulit.');history.replaceState(null,'',location.pathname+'#book');return}
+  if(p.has('cancelled')){toast(t('Payment was cancelled. You can try again.','Na-cancel ang payment. Pwede mong subukan ulit.'));history.replaceState(null,'',location.pathname+'#book');return}
   const ref=p.get('ref');if(!ref)return;
   history.replaceState(null,'',location.pathname+'#book');
-  $('#refNo').textContent=ref;$('#doneLead').textContent='Kinukumpirma ang payment…';go(5);
+  $('#refNo').textContent=ref;$('#doneLead').textContent=t('Confirming your payment…','Kinukumpirma ang payment…');go(5);
   for(let i=0;i<6;i++){
     try{const r=await fetch('/api/booking?ref='+encodeURIComponent(ref)),j=await r.json();
       if(r.ok&&j.status==='paid'){
-        $('#doneLead').textContent='Payment received. Reference number mo:';
-        $('#doneMsg').textContent=`${peso(j.amountPaid)}${j.paymentMethod?' via '+j.paymentMethod.toUpperCase():''} · ${j.package} · ${j.event} on ${fmtDate(j.date)}. May email receipt ka mula sa PayMongo.`;
+        $('#doneLead').textContent=t('Payment received. Your reference number:','Natanggap ang bayad. Reference number mo:');
+        $('#doneMsg').textContent=`${peso(j.amountPaid)}${j.paymentMethod?' via '+j.paymentMethod.toUpperCase():''} · ${j.package} · ${j.event} — ${fmtDate(j.date)}. `+t('PayMongo has emailed your receipt.','May email receipt ka mula sa PayMongo.');
         return}
     }catch{}
     await new Promise(r=>setTimeout(r,2500));
   }
-  $('#doneLead').textContent='Hindi pa nakukumpirma ang payment. I-save ang reference number na ito at i-message kami:';
+  $('#doneLead').textContent=t('We could not confirm your payment yet. Save this reference number and message us:','Hindi pa nakukumpirma ang payment. I-save ang reference number na ito at i-message kami:');
   $('.success .chk').textContent='…';
 })();
 $('#again').onclick=()=>{location.href=location.pathname+'#book';location.reload()};
 render();
+
+/* language toggle */
+$$('.lang-btn').forEach(b=>b.onclick=()=>setLang(LANG==='fil'?'en':'fil'));
+langHooks.push(()=>{$('#q').textContent=t(qs[qi][0],qs[qi][1]);$$('.err').forEach(e=>e.textContent='')});
+applyLang();
 
 /* ===== Web app (PWA): install, offline, updates — same flow as CivilHub ===== */
 (()=>{
@@ -879,12 +904,19 @@ render();
     const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
     const opera=/OPR\/|OPX\/|OPT\/|Opera/.test(ua),samsung=/SamsungBrowser/.test(ua),firefox=/Firefox|FxiOS/.test(ua);
     const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//.test(ua);
-    if(inApp)return['Nasa loob ka ng Facebook / Messenger. Pindutin ang <b>⋯</b> → <b>Open in browser</b> muna.','Tapos pindutin ulit ang <b>📲 Add to Home</b>.'];
-    if(ios)return['Pindutin ang <b>Share</b> (□↑) sa ibaba ng Safari.','Mag-scroll pababa at pindutin ang <b>Add to Home Screen</b> → <b>Add</b>.','Gamitin ang Safari — baka wala ang option na ito sa ibang browser sa iPhone.'];
-    if(opera)return['Pindutin ang <b>menu</b> ng Opera (☰ sa ibaba, o ⋮ sa itaas).','Pindutin ang <b>Add to…</b> → <b>Home screen</b> → <b>Add</b>.','Wala? Buksan ang page na ito sa <b>Chrome</b> at pindutin ang <b>📲 Add to Home</b>.'];
-    if(samsung)return['Pindutin ang <b>☰</b> menu sa kanang ibaba.','Pindutin ang <b>Add page to</b> → <b>Home screen</b> → <b>Add</b>.'];
-    if(firefox)return['Pindutin ang <b>⋮</b> menu.','Pindutin ang <b>Install</b> o <b>Add to Home screen</b>.'];
-    return['Pindutin ang <b>⋮</b> menu sa kanang itaas ng Chrome.','Pindutin ang <b>Add to Home screen</b> o <b>Install app</b> → <b>Install</b>.'];
+    if(inApp)return[t('You are inside Facebook / Messenger. Tap <b>⋯</b> → <b>Open in browser</b> first.','Nasa loob ka ng Facebook / Messenger. Pindutin ang <b>⋯</b> → <b>Open in browser</b> muna.'),
+      t('Then tap <b>📲 Add to Home</b> again.','Tapos pindutin ulit ang <b>📲 Add to Home</b>.')];
+    if(ios)return[t('Tap the <b>Share</b> button (□↑) at the bottom of Safari.','Pindutin ang <b>Share</b> (□↑) sa ibaba ng Safari.'),
+      t('Scroll down and tap <b>Add to Home Screen</b> → <b>Add</b>.','Mag-scroll pababa at pindutin ang <b>Add to Home Screen</b> → <b>Add</b>.'),
+      t('Use Safari — other iPhone browsers may not show this option.','Gamitin ang Safari — baka wala ang option na ito sa ibang browser sa iPhone.')];
+    if(opera)return[t('Tap the Opera <b>menu</b> (☰ at the bottom, or ⋮ at the top).','Pindutin ang <b>menu</b> ng Opera (☰ sa ibaba, o ⋮ sa itaas).'),
+      t('Tap <b>Add to…</b> → <b>Home screen</b> → <b>Add</b>.','Pindutin ang <b>Add to…</b> → <b>Home screen</b> → <b>Add</b>.'),
+      t('Not there? Open this page in <b>Chrome</b> and tap <b>📲 Add to Home</b>.','Wala? Buksan ang page na ito sa <b>Chrome</b> at pindutin ang <b>📲 Add to Home</b>.')];
+    if(samsung)return[t('Tap the <b>☰</b> menu at the bottom right.','Pindutin ang <b>☰</b> menu sa kanang ibaba.'),
+      t('Tap <b>Add page to</b> → <b>Home screen</b> → <b>Add</b>.','Pindutin ang <b>Add page to</b> → <b>Home screen</b> → <b>Add</b>.')];
+    if(firefox)return[t('Tap the <b>⋮</b> menu.','Pindutin ang <b>⋮</b> menu.'),t('Tap <b>Install</b> or <b>Add to Home screen</b>.','Pindutin ang <b>Install</b> o <b>Add to Home screen</b>.')];
+    return[t('Tap the <b>⋮</b> menu at the top right of Chrome.','Pindutin ang <b>⋮</b> menu sa kanang itaas ng Chrome.'),
+      t('Tap <b>Add to Home screen</b> or <b>Install app</b> → <b>Install</b>.','Pindutin ang <b>Add to Home screen</b> o <b>Install app</b> → <b>Install</b>.')];
   }
   const closeSheet=()=>sheet.classList.remove('open');
   function showA2hsSheet(){$('#a2hsSteps').innerHTML=a2hsSteps().map(s=>`<li><span>${s}</span></li>`).join('');sheet.classList.add('open')}
@@ -902,7 +934,7 @@ render();
     const ua=navigator.userAgent,android=/android/i.test(ua),chrome=/Chrome\//.test(ua)&&!/OPR\/|OPX\/|OPT\/|SamsungBrowser|EdgA|FBAN|FBAV|Instagram|; wv\)/.test(ua);
     if(android&&!chrome){
       const page=location.href.split('#')[0].replace(/^https?:\/\//,'');
-      toast('Binubuksan ang Chrome… pindutin doon ang “📲 Add to Home” para ma-install.');
+      toast(t('Opening Chrome… tap “📲 Add to Home” there to install.','Binubuksan ang Chrome… pindutin doon ang “📲 Add to Home” para ma-install.'));
       location.href='intent://'+page+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
       return;
     }
@@ -910,12 +942,12 @@ render();
   }
   navBtn.onclick=install;menuBtn.onclick=install;$('#installBtn').onclick=install;
   $('#installClose').onclick=()=>{bar.classList.remove('show');store('hl-install-snooze',Date.now()+3*864e5)}; // babalik after 3 araw
-  addEventListener('appinstalled',()=>{a2hsDone=true;syncInstallBtn();toast('✔ Na-install na ang Higanteng Lente! Buksan sa home screen.')});
+  addEventListener('appinstalled',()=>{a2hsDone=true;syncInstallBtn();toast(t('✔ Higanteng Lente installed! Open it from your home screen.','✔ Na-install na ang Higanteng Lente! Buksan sa home screen.'))});
 
   // Online / offline
   const drawNet=()=>{$('#netStatus').hidden=navigator.onLine};
-  addEventListener('online',()=>{drawNet();toast('✔ May internet na ulit')});
-  addEventListener('offline',()=>{drawNet();toast('Offline ka — makikita mo pa rin ang site, pero kailangan ng internet sa booking.')});
+  addEventListener('online',()=>{drawNet();toast(t('✔ Back online','✔ May internet na ulit'))});
+  addEventListener('offline',()=>{drawNet();toast(t("You're offline — you can still browse, but booking needs internet.",'Offline ka — makikita mo pa rin ang site, pero kailangan ng internet sa booking.'))});
   drawNet();
 
   // Service worker + update popup (bagong version → "I-update ngayon / Mamaya")
@@ -926,11 +958,11 @@ render();
     if($('#updPop'))return;
     const pop=document.createElement('div');
     pop.id='updPop';pop.className='upd-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-live','polite');
-    pop.innerHTML=`<div><b>⬆️ May bagong update ang Higanteng Lente</b><span>Bagong portfolio at mga ayos. Isang tap lang.</span></div>
-      <div class="acts"><button class="btn solid" id="updNow">I-update ngayon</button><button class="btn" id="updLater">Mamaya</button></div>`;
+    pop.innerHTML=`<div><b>⬆️ ${t('A new update for Higanteng Lente is ready','May bagong update ang Higanteng Lente')}</b><span>${t('New work and improvements. Just one tap.','Bagong portfolio at mga ayos. Isang tap lang.')}</span></div>
+      <div class="acts"><button class="btn solid" id="updNow">${t('Update now','I-update ngayon')}</button><button class="btn" id="updLater">${t('Later','Mamaya')}</button></div>`;
     document.body.appendChild(pop);
     $('#installBar').classList.remove('show'); // isang popup lang sa ibaba
-    $('#updNow').onclick=()=>{$('#updNow').disabled=true;$('#updNow').textContent='Ina-update…';worker.postMessage('skipWaiting')};
+    $('#updNow').onclick=()=>{$('#updNow').disabled=true;$('#updNow').textContent=t('Updating…','Ina-update…');worker.postMessage('skipWaiting')};
     $('#updLater').onclick=()=>pop.remove();
   };
   addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(reg=>{

@@ -1,7 +1,7 @@
 {
   "name": "Higanteng Lente — Photo & Film Studio",
   "short_name": "Higanteng Lente",
-  "description": "Event photography at cinematic films. Tingnan ang portfolio at mag-book ng event.",
+  "description": "Event photography and cinematic films. Browse the portfolio and book your event.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
-  "lang": "fil",
+  "lang": "en",
   "categories": ["photography", "lifestyle", "business"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
